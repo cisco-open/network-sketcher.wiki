@@ -5,54 +5,54 @@
 
 ## 1. First Step
 
-[1-1. Overview](https://github.com/cisco-open/network-sketcher/blob/main/User_Guide/English/1-1%20Overview.pdf)
+[1-1. Overview](https://github.com/cisco-open/network-sketcher/wiki/1%E2%80%901-Overview)
 
-[1-2. Creating a rough sketch](https://github.com/cisco-open/network-sketcher/blob/main/User_Guide/English/1-2.creating%20a%20rough%20sketch.pdf)
+[1-2. Creating a rough sketch](https://github.com/cisco-open/network-sketcher/wiki/1%E2%80%902.creating-a-rough-sketch)
 
-[1-3. Generating a starter set](https://github.com/cisco-open/network-sketcher/blob/main/User_Guide/English/1-3.%20generating%20a%20starter%20set.pdf)
+[1-3. Generating a starter set](https://github.com/cisco-open/network-sketcher/wiki/1%E2%80%903.-generating-a-starter-set)
 
 
 ## 2. Generation
 
-[2-1. Generation of L1 diagram](https://github.com/cisco-open/network-sketcher/blob/main/User_Guide/English/2-1.%20generation%20of%20L1%20diagram.pdf)
+[2-1. Generation of L1 diagram](https://github.com/cisco-open/network-sketcher/wiki/2%E2%80%901.-generation-of-L1-diagram)
 
-[2-2. Generation of L2 diagram (with commentary)](https://github.com/cisco-open/network-sketcher/blob/main/User_Guide/English/2-2.%20generation%20of%20L2%20diagram.pdf)
+[2-2. Generation of L2 diagram (with commentary)](https://github.com/cisco-open/network-sketcher/wiki/2%E2%80%902.-generation-of-L2-diagram)
 
-[2-3. Generate of L3 diagram](https://github.com/cisco-open/network-sketcher/blob/main/User_Guide/English/2-3.%20generate%20of%20L3%20diagram.pdf)
+[2-3. Generate of L3 diagram](https://github.com/cisco-open/network-sketcher/wiki/2%E2%80%903.-generate-of-L3-diagram)
 
 [2-4. Exporting Device Files (with commentary)](https://github.com/cisco-open/network-sketcher/wiki/2-4-Exporting-Device-Files) *ver 2.4.0
 
 ## 3. L1 Diagram Configuration
 
-[3-1. Adding/deleting areas, devices, and connections](https://github.com/cisco-open/network-sketcher/blob/main/User_Guide/English/3-1.%20addingdeleting%20areas%2C%20devices%2C%20and%20connections.pdf)
+[3-1. Adding/deleting areas, devices, and connections](https://github.com/cisco-open/network-sketcher/wiki/3%E2%80%901.-addingdeleting-areas,-devices,-and-connections)
 
 
 ## 4. L2/L3 Diagram, Attributes Configuration
 
-[4-1. L2 segment settings ](https://github.com/cisco-open/network-sketcher/blob/main/User_Guide/English/4-1.L2%20segment%20setting%20.pdf)
+[4-1. L2 segment settings ](https://github.com/cisco-open/network-sketcher/wiki/4%E2%80%901.L2-segment-setting)
 
-[4-2. Port channel settings ](https://github.com/cisco-open/network-sketcher/blob/main/User_Guide/English/4-2.Port%20channel%20settings%20.pdf)
+[4-2. Port channel settings ](https://github.com/cisco-open/network-sketcher/wiki/4%E2%80%902.Port-channel-settings)
 
-[4-3. VLAN interface (SVI) settings ](https://github.com/cisco-open/network-sketcher/blob/main/User_Guide/English/4-3.VLAN%20interface%20(SVI)%20settings%20.pdf)
+[4-3. VLAN interface (SVI) settings ](https://github.com/cisco-open/network-sketcher/wiki/4%E2%80%903.VLAN-interface-(SVI)-settings)
 
-[4-4. Sub-interface settings](https://github.com/cisco-open/network-sketcher/blob/main/User_Guide/English/4-4.Sub-interface%20setting.pdf)
+[4-4. Sub-interface settings](https://github.com/cisco-open/network-sketcher/wiki/4%E2%80%904.Sub%E2%80%90interface-setting)
 
-[4-5. Loopback Interface Configuration](https://github.com/cisco-open/network-sketcher/blob/main/User_Guide/English/4-5.Loopback%20Interface%20Configuration.pdf)
+[4-5. Loopback Interface Configuration](https://github.com/cisco-open/network-sketcher/wiki/4%E2%80%905.Loopback-Interface-Configuration)
 
-[4-6. IP address configuration](https://github.com/cisco-open/network-sketcher/blob/main/User_Guide/English/4-6.IP%20address%20configuration.pdf)
+[4-6. IP address configuration](https://github.com/cisco-open/network-sketcher/wiki/4%E2%80%906.IP-address-configuration)
 
-[4-7. L3 instance (virtual router) configuration](https://github.com/cisco-open/network-sketcher/blob/main/User_Guide/English/4-7.L3%20instance%20(virtual%20router)%20configuration.pdf)
+[4-7. L3 instance (virtual router) configuration](https://github.com/cisco-open/network-sketcher/wiki/4%E2%80%907.L3-instance-(virtual-router)-configuration)
 
 [4-8. Attribute Settings](https://github.com/cisco-open/network-sketcher/wiki/4-8.-Attribute_settings) *ver2.4.0
 
 ## 5. Name change
-[5-1. Area name/Device name change](https://github.com/cisco-open/network-sketcher/blob/main/User_Guide/English/5-1.%20area%20namedevice%20name%20change.pdf)
+[5-1. Area name/Device name change](https://github.com/cisco-open/network-sketcher/wiki/5%E2%80%901.-area-namedevice-name-change)
 
-[5-2. Change Virtual Interface Name ](https://github.com/cisco-open/network-sketcher/blob/main/User_Guide/English/5-2.Change%20Virtual%20Interface%20Name%20.pdf)
+[5-2. Change Virtual Interface Name ](https://github.com/cisco-open/network-sketcher/wiki/5%E2%80%902.Change-Virtual-Interface-Name)
 
-[5-3. Changing names other than area name, device name, and virtual interface name](https://github.com/cisco-open/network-sketcher/blob/main/User_Guide/English/5-3.%20Changing%20names%20other%20than%20area%20name%2C%20device%20name%2C%20and%20virtual%20interface%20name.pdf)
+[5-3. Changing names other than area name, device name, and virtual interface name](https://github.com/cisco-open/network-sketcher/wiki/5%E2%80%903.-Changing-names-other-than-area-name,-device-name,-and-virtual-interface-name)
 
-[5-3-1. Change of Physical Interface Name](https://github.com/cisco-open/network-sketcher/blob/main/User_Guide/English/5-3-1.%20Change%20of%20Physical%20Interface%20Name.pdf)
+[5-3-1. Change of Physical Interface Name](https://github.com/cisco-open/network-sketcher/wiki/5%E2%80%903%E2%80%901.-Change-of-Physical-Interface-Name)
 
 ## 6. VPN Diagram Generation/Configuration
 [6-1. Generation of VPN Diagram](https://github.com/cisco-open/network-sketcher/wiki/6-1.-Generation-of-VPN-Diagram-) 
