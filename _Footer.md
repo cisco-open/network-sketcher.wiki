@@ -1,8 +1,6 @@
 # Author
  
-* Yusuke Ogawa
-* CCIE# 17583
-* Security Architect @ Cisco
+* Yusuke Ogawa - Security Architect, Cisco | CCIE#17583
  
 # License
 SPDX-License-Identifier: Apache-2.0
