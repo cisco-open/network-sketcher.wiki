@@ -18,7 +18,7 @@
 
 [2-3. L3構成図の生成](https://github.com/cisco-open/network-sketcher/wiki/2%E2%80%903.-generate-of-L3-diagram_jp)
 
-[2-4. デバイスファイルのエクスポート（解説付き）](https://github.com/cisco-open/network-sketcher/wiki/2-4-Exporting-Device-Files_jp) *ver 2.4.0
+[2-4. デバイスファイルのエクスポート（解説付き）](https://github.com/cisco-open/network-sketcher/wiki/2-4-Exporting-Device-Files_jp)
 
 ## 3. L1構成 設定
 
@@ -40,7 +40,7 @@
 
 [4-7. L3インスタンス（仮想ルータ）設定](https://github.com/cisco-open/network-sketcher/wiki/4%E2%80%907.L3-instance-(virtual-router)-configuration_jp)
 
-[4-8. アトリビュート設定](https://github.com/cisco-open/network-sketcher/wiki/4-8.-Attribute_settings_jp) *ver 2.4.0
+[4-8. アトリビュート設定](https://github.com/cisco-open/network-sketcher/wiki/4-8.-Attribute_settings_jp)
 
 ## 5. 名称の変更
 
@@ -66,6 +66,15 @@
 
 ## 8. CLI機能
 [8-1. show コマンド](https://github.com/cisco-open/network-sketcher/wiki/8-1.-show-commands_jp)
+
+## 9. 通信フロー管理　*Ver2.5.0
+[9-1. Flowファイルのエクスポート](xxx)
+
+[9-2. Flowファイルの編集](xxx)
+
+[9-3. Flowファイルをマスタファイルへ反映](xxx)
+
+[9-4. 構成図ファイルへの通信フロー追記](xxx)
 
 ## 参考情報
 [A-1. 最大用紙サイズを超えたPPTの図形をExcelへ貼り付ける手順](https://github.com/cisco-open/network-sketcher/wiki/A-1.-Procedure-for-pasting-PPT-figures-that-exceed-the-maximum-paper-size-into-Excel_jp)
