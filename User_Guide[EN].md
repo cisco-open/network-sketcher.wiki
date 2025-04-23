@@ -79,7 +79,7 @@
 
 [9-4. Add communication flows to the configuration file](https://github.com/cisco-open/network-sketcher/wiki/9%E2%80%904.adding-communication-flows-to-the-diagram-file)
 
-9.5. Export per-device communication flow table
+[9.5. Export per-device communication flow table](https://github.com/cisco-open/network-sketcher/wiki/9%E2%80%905.%E2%80%90export_per_device_flow_table)  *Ver2.5.1
 
 ## Appendix
 [A-1. Procedure for pasting PPT figures that exceed the maximum paper size into Excel](https://github.com/cisco-open/network-sketcher/wiki/A-1.-Procedure-for-pasting-PPT-figures-that-exceed-the-maximum-paper-size-into-Excel)
