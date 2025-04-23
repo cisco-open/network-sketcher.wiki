@@ -76,6 +76,8 @@
 
 [9-4. 構成図ファイルへの通信フロー追記](https://github.com/cisco-open/network-sketcher/wiki/9%E2%80%904.adding-communication-flows-to-the-diagram-file_jp)
 
+9-5. デバイス単位の通信フロー表のエクスポート
+
 ## 参考情報
 [A-1. 最大用紙サイズを超えたPPTの図形をExcelへ貼り付ける手順](https://github.com/cisco-open/network-sketcher/wiki/A-1.-Procedure-for-pasting-PPT-figures-that-exceed-the-maximum-paper-size-into-Excel_jp)
 
