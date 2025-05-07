@@ -19,9 +19,9 @@ Welcome to the network-sketcher wiki!
 # Known Bug
 | Known Bug                                                                                                               | Workaround|
 |-------------------------------------------------------------------------------------------------------------------------| ------------- |
-|[ns-bug-016] In the L1 configuration diagram, when changing the IF name of a device, synchronization to L2L3 data sometimes fails and generation of the configuration diagram fails.| Please delete and recreate the IF connection. |
-|[ns-bug-015] In the L1 configuration diagram, when device placement is changed, the vertical and horizontal orientation of the wire connections are not updated.| Please delete and recreate the wiring. |
-|[ns-bug-014] In the L1 configuration diagram, if horizontal wire connections exist, segments of the L3 all areas diagram may be drawn overlapping.| Changing device placement to vertical |
+|[ns-bug-016] In an L1 configuration diagram, changing a device’s IF name may cause synchronization with L2/L3 data to fail, resulting in a failure to generate the configuration diagram.| Please delete and recreate the IF connection. |
+|[ns-bug-015] In an L1 configuration diagram, changing the placement of a device does not automatically update the vertical and horizontal orientation of wire connections.| Please delete and recreate the wiring. |
+|[ns-bug-014] In an L1 configuration diagram, if horizontal wire connections are present, segments of the L3 all-areas diagram may overlap when drawn.| Changing device placement to vertical |
 |[ns-bug-013] Generating an L1 diagram with openpyxl 3.2.0b1 leaves a master file with _TMP_ added to the file name.| Use openpyxl 3.1.5  or remove TMP file after Network Sketcher is finished|
 
 
