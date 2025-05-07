@@ -19,6 +19,7 @@ Welcome to the network-sketcher wiki!
 # Known Bug
 | Known Bug                                                                                                               | Workaround|
 |-------------------------------------------------------------------------------------------------------------------------| ------------- |
+|[ns-bug-017] Generating master data from a rough sketch that contains a line break in the device name fails.| Please delete the line break. |
 |[ns-bug-016] In an L1 configuration diagram, changing a device’s IF name may cause synchronization with L2/L3 data to fail, resulting in a failure to generate the configuration diagram.| Please delete and recreate the IF connection. |
 |[ns-bug-015] In an L1 configuration diagram, changing the placement of a device does not automatically update the vertical and horizontal orientation of wire connections.| Please delete and recreate the IF connection. |
 |[ns-bug-014] In an L1 configuration diagram, if horizontal wire connections are present, segments of the L3 all-areas diagram may overlap when drawn.| Change the device placement to vertical, or use the “Focus on Connectivity” configuration diagram instead. |
