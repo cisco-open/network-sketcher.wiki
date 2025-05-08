@@ -6,8 +6,10 @@ Welcome to the network-sketcher wiki!
 </p>
 
 # Read me
+* [Read me](https://github.com/cisco-open/network-sketcher/blob/main/README.md)
 * [Demo video](https://github.com/cisco-open/network-sketcher/tree/main#demo)
 * [Installation](https://github.com/cisco-open/network-sketcher#Installation)
+* [Release](https://github.com/cisco-open/network-sketcher/releases)
 
 # User Guide
 | Language | Link |
