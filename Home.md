@@ -23,8 +23,8 @@ Welcome to the network-sketcher wiki!
 |-------------------------------------------------------------------------------------------------------------------------| ------------- |
 |[ns-bug-019] Synchronizing the Per Area configuration chart to the Master file initializes the Attribute sheet.| Save the Attribute sheet of the DEVICE file in advance and resynchronize the Attribute sheet from the restored DEVICE file. |
 |[ns-bug-018] Broadcast domain recognition via Trunk link becomes inaccurate.| None |
-|[ns-bug-017] Generating master data from a rough sketch that contains a line break in the device name fails.| Please delete the line break. |
-|[ns-bug-015] In an L1 configuration diagram, changing the placement of a device does not automatically update the vertical and horizontal orientation of wire connections.| Please delete and recreate the IF connection. |
+|[ns-bug-017] Generating master data from a rough sketch that contains a line break in the device name fails.| Delete the line break. |
+|[ns-bug-015] In an L1 configuration diagram, changing the placement of a device does not automatically update the vertical and horizontal orientation of wire connections.| Delete and recreate the IF connection. |
 |[ns-bug-014] In an L1 configuration diagram, if horizontal wire connections are present, segments of the L3 all-areas diagram may overlap when drawn.| Change the device placement to vertical, or use the “Focus on Connectivity” configuration diagram instead. |
 |[ns-bug-013] Generating an L1 diagram with openpyxl 3.2.0b1 leaves a master file with _TMP_ added to the file name.| Use openpyxl 3.1.5  or remove TMP file after Network Sketcher is finished|
 
