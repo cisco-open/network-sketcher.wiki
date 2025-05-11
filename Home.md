@@ -21,7 +21,6 @@ Welcome to the network-sketcher wiki!
 # Known Bug
 | Known Bug                                                                                                               | Workaround|
 |-------------------------------------------------------------------------------------------------------------------------| ------------- |
-|[ns-bug-020] “L1 Per Area” diagram synchronizing to the Master file will delete the Flow data in the Master file.| Export the “FLOW” file in advance and resynchronize it to the Master file.|
 |[ns-bug-013] Generating an L1 diagram with openpyxl 3.2.0b1 leaves a master file with _TMP_ added to the file name.| Use openpyxl 3.1.5  or remove TMP file after Network Sketcher is finished|
 
 
