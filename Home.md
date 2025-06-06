@@ -28,6 +28,7 @@ Welcome to the network-sketcher wiki!
 # Resolved
 | Resolved Bug                                                                                                                                                | Workaround                                                      | Resolved Version|
 |-------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------|------------- |
+|[ns-bug-021] Sync to Master file fails when VLAN name and L2 instance name are only numbers.| None |2.5.1f|
 |[ns-bug-017] Generating master data from a rough sketch that contains a line break in the device name fails.| Delete the line break. |2.5.1e|
 |[ns-bug-015] In an L1 configuration diagram, changing the placement of a device does not automatically update the vertical and horizontal orientation of wire connections.| Delete and recreate the IF connection. |2.5.1e|
 |[ns-bug-014] In an L1 configuration diagram, if horizontal wire connections are present, segments of the L3 all-areas diagram may overlap when drawn.| Change the device placement to vertical, or use the “Focus on Connectivity” configuration diagram instead. |2.5.1d|
