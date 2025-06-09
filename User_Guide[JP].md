@@ -64,6 +64,8 @@
 
 [7-3. IPアドレス表のエクスポート](https://github.com/cisco-open/network-sketcher/wiki/7-3.-Export-IP-address-table_jp)
 
+[7-4. AI Contextのエクスポート](https://github.com/cisco-open/network-sketcher/wiki/7%E2%80%904.-Export-AI-Context_jp) * Ver 2.5.2
+
 ## 8. CLI機能
 [8-1. show コマンド](https://github.com/cisco-open/network-sketcher/wiki/8-1.-show-commands_jp)
 
