@@ -20,7 +20,7 @@
 
 [2-3. Generate of L3 diagram](https://github.com/cisco-open/network-sketcher/wiki/2%E2%80%903.-generate-of-L3-diagram)
 
-[2-4. Exporting Device Files (with commentary)](https://github.com/cisco-open/network-sketcher/wiki/2-4-Exporting-Device-Files) *ver 2.4.0
+[2-4. Exporting Device Files (with commentary)](https://github.com/cisco-open/network-sketcher/wiki/2-4-Exporting-Device-Files)
 
 ## 3. L1 Diagram Configuration
 
@@ -43,7 +43,7 @@
 
 [4-7. L3 instance (virtual router) configuration](https://github.com/cisco-open/network-sketcher/wiki/4%E2%80%907.L3-instance-(virtual-router)-configuration)
 
-[4-8. Attribute Settings](https://github.com/cisco-open/network-sketcher/wiki/4-8.-Attribute_settings) *ver2.4.0
+[4-8. Attribute Settings](https://github.com/cisco-open/network-sketcher/wiki/4-8.-Attribute_settings)
 
 ## 5. Name change
 [5-1. Area name/Device name change](https://github.com/cisco-open/network-sketcher/wiki/5%E2%80%901.-area-namedevice-name-change)
