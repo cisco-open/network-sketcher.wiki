@@ -67,6 +67,8 @@
 
 [7-3. Export IP address table](https://github.com/cisco-open/network-sketcher/wiki/7-3.-Export-IP-address-table) 
 
+[7-4. Export AI Context](https://github.com/cisco-open/network-sketcher/wiki/7%E2%80%904.-Export-AI-Context) * Ver 2.5.2
+
 ## 8. CLI Function
 [8-1. show commands](https://github.com/cisco-open/network-sketcher/wiki/8-1.-show-commands)
 
