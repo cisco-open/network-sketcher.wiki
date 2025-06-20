@@ -6,6 +6,7 @@ Welcome to the network-sketcher wiki!
 </p>
 
 # Read me
+* Since the other day, we have confirmed that if an Excel file name contains square brackets [], the file cannot be clicked and opened, but we are waiting for improvement as we recognize that this is a problem on the Excel side. Currently, when opening an Excel file in Network Sketcher, please open it by specifying the file from the “Menu” screen, or drag and drop it into the Excel window.
 * [Read me](https://github.com/cisco-open/network-sketcher/blob/main/README.md)
 * [Demo video](https://github.com/cisco-open/network-sketcher/tree/main#demo)
 * [Installation](https://github.com/cisco-open/network-sketcher#Installation)
