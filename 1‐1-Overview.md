@@ -1,3 +1,8 @@
+https://github.com/user-attachments/assets/02d4ed7d-725b-4323-88f3-127c38b8c1c5
+
+NoLang (no-lang.com)
+Otologic (https://otologic.jp) CC BY 4.0
+
 ![1743819131195-592279f2-d591-4405-bfde-480978cc5b44_1](https://github.com/user-attachments/assets/0f8c8fe2-8b34-4e1f-83e2-617ea3443507)
 ![1743819131195-592279f2-d591-4405-bfde-480978cc5b44_2](https://github.com/user-attachments/assets/f22a281f-dc85-489d-8d3d-eb6dcc8c8a5a)
 ![1743819131195-592279f2-d591-4405-bfde-480978cc5b44_3](https://github.com/user-attachments/assets/58b7c576-ced7-42d3-867c-792b13ff4385)
