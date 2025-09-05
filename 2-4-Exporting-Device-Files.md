@@ -1,3 +1,8 @@
+https://github.com/user-attachments/assets/e0ffe837-72a3-41b3-8636-cfce4c343cc2
+
+NoLang (no-lang.com)
+Otologic (https://otologic.jp) CC BY 4.0
+
 ## What you can do with this procedure.
 * **Load the master file into Network Sketcher to generate the device file. **
   ![image](https://github.com/user-attachments/assets/93f5825a-de4b-4140-8846-ce9f28cb708a)
