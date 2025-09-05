@@ -1,3 +1,8 @@
+https://github.com/user-attachments/assets/93c728fe-d9db-40c1-8052-8c632aa68968
+
+NoLang (no-lang.com)
+Otologic (https://otologic.jp) CC BY 4.0
+
 ## 本手順でできること
 * **Network Sketcherにマスターファイルを読み込ませて、デバイスファイルを生成します。**
   ![image](https://github.com/user-attachments/assets/e4a2b058-2023-4166-86b5-10ea19809cb7)
