@@ -1,3 +1,5 @@
+**Masterファイルを直接編集するため、実行前に必ずMasterファイルをバックアップしてください。**
+
 ## 本手順でできること
 **CLIから以下のdeleteコマンドを実行できます**
 - [delete ip_address](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands_jp#delete-ip_address)
