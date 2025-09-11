@@ -1,8 +1,8 @@
 ## 本手順でできること
 **CLIから以下のdeleteコマンドを実行できます**
-- [delete ip_address](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp/_edit#delete-ip_address)
-- [delete l2_segment](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp/_edit#delete-l2_segment)
-- [delete virtual_port](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp/_edit#delete-virtual_port)
+- [delete ip_address](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#delete-ip_address)
+- [delete l2_segment](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#delete-l2_segment)
+- [delete virtual_port](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#delete-virtual_port)
 
 
 
