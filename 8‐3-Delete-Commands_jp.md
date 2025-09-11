@@ -15,14 +15,14 @@ python [file path]/network_sketcher.py -master [master file path] [command]<br>
 
 
 ## delete ip_address
-レイヤ３インタフェースにIPアドレスを作成します。１回に１つのIPアドレスが作成できます。複数のIPアドレスの作成が可能です。
+レイヤ３インタフェースのIPアドレスを削除します。１回に１つのIPアドレスが削除できます。
  ```bash
-python [file path]/network_sketcher.py add ip_address [hostname] [layer3_portname] [ip_address/subnetmask]　--master [master file path] 
+python [file path]/network_sketcher.py delete ip_address [hostname] [layer3_portname] [ip_address/subnetmask]　--master [master file path] 
  ```
 
 * ex.<br>
-＃python .\network_sketcher.py add ip_address 'L3SW2' 'Vlan 100' '192.168.100.100/24'　--master "C:\work\\[MASTER]test.xlsx"<br>
---- Added IP Address Segment ---  L3SW2,Vlan 100,192.168.100.100/24<br>
+＃python .\network_sketcher.py delete ip_address 'L3SW2' 'Vlan 100' '192.168.100.100/24'　--master "C:\work\\[MASTER]test.xlsx"<br>
+--- Deleted IP Address ---  L3SW2,Vlan 100,192.168.100.100/24<br>
 
 ## delete l2_segment
 インタフェースにVLAN等のレイヤ２セグメントを作成します。１回に１つのレイヤ２セグメントが作成できます。複数のレイヤ２セグメントの作成が可能です。
