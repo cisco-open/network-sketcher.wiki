@@ -22,9 +22,6 @@ python [file path]/network_sketcher.py add ip_address [hostname] [layer3_portnam
 
 +BEFORE+ <br>
 #python .\network_sketcher.py show l3_interface<br>
-['L3SW1', 'Vlan 100', '', '']<br>
-['L3SW1', 'Vlan 200', '', '']<br>
-['L3SW1', 'Vlan 300', '', '']<br>
 ['L3SW2', 'Vlan 100', '', '']<br>
 
 +IP Address added+ <br>
@@ -33,9 +30,6 @@ python [file path]/network_sketcher.py add ip_address [hostname] [layer3_portnam
 
 +AFTER+ <br>
 #python .\network_sketcher.py show l3_interface<br>
-['L3SW1', 'Vlan 100', '', '']<br>
-['L3SW1', 'Vlan 200', '', '']<br>
-['L3SW1', 'Vlan 300', '', '']<br>
 ['L3SW2', 'Vlan 100', '', '192.168.100.100/24']<br>
 
 ## add l2_segment
@@ -45,8 +39,17 @@ python [file path]/network_sketcher.py add ip_address [hostname] [layer2_portnam
  ```
 
 * ex.<br>
++BEFORE+ <br>
+#python .\network_sketcher.py show l3_interface<br>
+['L3SW2', 'GigabitEthernet 0/0', '', 'Vlan100,Vlan200,Vlan300', '']<br>
+
++l2_segment added+ <br>
 ＃python .\network_sketcher.py add l2_segment 'L3SW2' 'GigabitEthernet 0/0' 'addvlan999'　--master "C:\work\\[MASTER]test.xlsx"<br>
 --- l2 Segment added ---  L3SW2,GigabitEthernet 0/0,addvlan999<br>
+
++AFTER+ <br>
+#python .\network_sketcher.py show l3_interface<br>
+['L3SW2', 'GigabitEthernet 0/0', '', 'Vlan100,Vlan200,Vlan300,addvlan999', '']<br>
 
 ## add virtual_port
 VLANインタフェース(SVI)等のレイヤ３インタフェースを作成します。
