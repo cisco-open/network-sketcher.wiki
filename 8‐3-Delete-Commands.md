@@ -1,8 +1,8 @@
 ## What you can do with these steps
 **You can execute the following "add" command from the CLI.**
-- [delete ip_address](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands_jp#delete-ip_address)
-- [delete l2_segment](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands_jp#delete-l2_segment)
-- [delete virtual_port](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands_jp#delete-virtual_port)
+- [delete ip_address](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands#delete-ip_address)
+- [delete l2_segment](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands#delete-l2_segment)
+- [delete virtual_port](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands#delete-virtual_port)
 
 ## Basic syntax:
  ```bash
