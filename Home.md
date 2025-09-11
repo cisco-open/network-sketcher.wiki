@@ -21,6 +21,7 @@ Welcome to the network-sketcher wiki!
 # Known Bug
 | Known Bug                                                                                                               | Workaround|
 |-------------------------------------------------------------------------------------------------------------------------| ------------- |
+|[ns-bug-022] If an interface has only two IP addresses with the same subnet mask, the system will fail to generate the Layer 3 topology diagram.| Add dummy IP addresses with different subnet masks.|
 |[ns-bug-020] Adding an L1 wire on a device may delete the L2 information on the L1 wire of other wires on that device.| Back up the DEVICE file in advance, and restore and resynchronize the portion of the L2 data that was deleted after adding the L1 wire.|
 |[ns-bug-013] Generating an L1 diagram with openpyxl 3.2.0b1 leaves a master file with _TMP_ added to the file name.| Use openpyxl 3.1.5  or remove TMP file after Network Sketcher is finished|
 
