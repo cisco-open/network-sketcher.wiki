@@ -13,7 +13,7 @@ python [file path]/network_sketcher.py -master [master file path] [command]<br>
 
 
 ## add ip_address
-レイヤ３インタフェースにIPアドレスを作成します。１回に１つのIPアドレスが作成できます。複数のIPアドレスの作成が可能です。
+レイヤ３インタフェースにIPアドレスを作成します。１回に１つのIPアドレスが作成できます。繰り返すことで複数のIPアドレスの追加が可能です。
  ```bash
 python [file path]/network_sketcher.py add ip_address [hostname] [layer3_portname] [ip_address/subnetmask]　--master [master file path] 
  ```
