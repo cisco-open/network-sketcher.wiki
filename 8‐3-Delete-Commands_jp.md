@@ -4,8 +4,6 @@
 - [delete l2_segment](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands_jp#delete-l2_segment)
 - [delete virtual_port](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands_jp#delete-virtual_port)
 
-
-
 ## 基本構文
  ```bash
 python [file path]/network_sketcher.py [command] --master [master file path]
@@ -17,29 +15,67 @@ python [file path]/network_sketcher.py -master [master file path] [command]<br>
 ## delete ip_address
 レイヤ３インタフェースのIPアドレスを削除します。１回に１つのIPアドレスが削除できます。
  ```bash
-python [file path]/network_sketcher.py delete ip_address [hostname] [layer3_portname] [ip_address/subnetmask]　--master [master file path] 
+python [file path]/network_sketcher.py delete ip_address [hostname] [layer3_portname] [ip_address/subnetmask] --master [master file path] 
  ```
 
 * ex.<br>
-＃python .\network_sketcher.py delete ip_address 'L3SW2' 'Vlan 100' '192.168.100.100/24'　--master "C:\work\\[MASTER]test.xlsx"<br>
+
+**+BEFORE+ <br>**
+#python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
+['L3SW2', 'Vlan 100', '', '192.168.100.100/24']<br>
+
+**+IP Address deleted+ <br>**
+＃python .\network_sketcher.py delete ip_address 'L3SW2' 'Vlan 100' '192.168.100.100/24' --master "C:\work\\[MASTER]test.xlsx"<br>
 --- IP Address deleted ---  L3SW2,Vlan 100,192.168.100.100/24<br>
+
+**+AFTER+ <br>**
+#python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
+['L3SW2', 'Vlan 100', '', '']<br>
 
 ## delete l2_segment
 インタフェースに設定されたVLAN等のレイヤ２セグメントを削除します。１回に１つのレイヤ２セグメントが削除できます。
  ```bash
-python [file path]/network_sketcher.py delete ip_address [hostname] [layer2_portname] [l2segment_name]　--master [master file path] 
+python [file path]/network_sketcher.py delete ip_address [hostname] [layer2_portname] [l2segment_name] --master [master file path] 
  ```
 
 * ex.<br>
-＃python .\network_sketcher.py delete l2_segment 'L3SW2' 'GigabitEthernet 0/0' 'addvlan999'　--master "C:\work\\[MASTER]test.xlsx"<br>
+
+**+BEFORE+ <br>**
+#python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
+['L3SW2', 'GigabitEthernet 0/0', '', 'Vlan100,Vlan200,Vlan300,addvlan999', '']<br>
+
+**+l2_segment deleteed+ <br>**
+＃python .\network_sketcher.py delete l2_segment 'L3SW2' 'GigabitEthernet 0/0' 'addvlan999' --master "C:\work\\[MASTER]test.xlsx"<br>
 --- l2 Segment deleted ---  L3SW2,GigabitEthernet 0/0,addvlan999<br>
+
+**+AFTER+ <br>**
+#python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
+['L3SW2', 'GigabitEthernet 0/0', '', 'Vlan100,Vlan200,Vlan300', '']<br>
 
 ## delete virtual_port
 VLANインタフェース(SVI)等のレイヤ３インタフェースを削除します。
  ```bash
-python [file path]/network_sketcher.py delete virtual_port [hostname] [virtual_portname]　--master [master file path] 
+python [file path]/network_sketcher.py delete virtual_port [hostname] [virtual_portname] --master [master file path] 
  ```
 
 * ex.<br>
-＃python .\network_sketcher.py delete l2_segment 'L3SW2' 'GigabitEthernet 0/0' 'addvlan999'　--master "C:\work\\[MASTER]test.xlsx"<br>
+
+**+BEFORE+ <br>**
+#python .\network_sketcher.py show l2_interface --master "C:\work\\[MASTER]test.xlsx"<br>
+['L3SW2', '', 'addvlan 999', '', '']<br>
+['L3SW2', '', 'Vlan 300', 'Vlan300', '']<br>
+
+#python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
+['L3SW2', 'Vlan 300', '', '']<br>
+['L3SW2', 'addvlan 999', '', '']<br>
+
+**+virtual_port added+ <br>**
+＃python .\network_sketcher.py delete l2_segment 'L3SW2' 'GigabitEthernet 0/0' 'addvlan999' --master "C:\work\\[MASTER]test.xlsx"<br>
 --- Virtual Port deleted ---  L3SW2,addvlan 999<br>
+
+**+AFTER+ <br>**
+#python .\network_sketcher.py show l2_interface --master "C:\work\\[MASTER]test.xlsx"<br>
+['L3SW2', '', 'Vlan 300', 'Vlan300', '']<br>
+
+#python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
+['L3SW2', 'Vlan 300', '', '']<br>
