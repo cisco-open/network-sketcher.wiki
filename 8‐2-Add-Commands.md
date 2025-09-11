@@ -1,3 +1,4 @@
+**Since this process will directly edit the master file, please be sure to back up the master file before proceeding.**<br>
 ## What you can do with these steps
 **You can execute the following "add" command from the CLI.**
 - [add ip_address](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands#add-ip_address)
