@@ -4,8 +4,6 @@
 - [add l2_segment](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-l2_segment)
 - [add virtual_port](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-virtual_port)
 
-
-
 ## 基本構文
  ```bash
 python [file path]/network_sketcher.py [command] --master [master file path]
@@ -22,7 +20,7 @@ python [file path]/network_sketcher.py add ip_address [hostname] [layer3_portnam
 
 * ex.<br>
 ＃python .\network_sketcher.py add ip_address 'L3SW2' 'Vlan 100' '192.168.100.100/24'　--master "C:\work\\[MASTER]test.xlsx"<br>
---- Added IP Address Segment ---  L3SW2,Vlan 100,192.168.100.100/24<br>
+--- IP Address added ---  L3SW2,Vlan 100,192.168.100.100/24<br>
 
 ## add l2_segment
 インタフェースにVLAN等のレイヤ２セグメントを作成します。１回に１つのレイヤ２セグメントが作成できます。複数のレイヤ２セグメントの作成が可能です。
@@ -32,7 +30,7 @@ python [file path]/network_sketcher.py add ip_address [hostname] [layer2_portnam
 
 * ex.<br>
 ＃python .\network_sketcher.py add l2_segment 'L3SW2' 'GigabitEthernet 0/0' 'addvlan999'　--master "C:\work\\[MASTER]test.xlsx"<br>
---- Added l2 Segment ---  L3SW2,GigabitEthernet 0/0,addvlan999<br>
+--- l2 Segment added ---  L3SW2,GigabitEthernet 0/0,addvlan999<br>
 
 ## add virtual_port
 VLANインタフェース(SVI)等のレイヤ３インタフェースを作成します。
@@ -42,4 +40,4 @@ python [file path]/network_sketcher.py add virtual_port [hostname] [virtual_port
 
 * ex.<br>
 ＃python .\network_sketcher.py add l2_segment 'L3SW2' 'GigabitEthernet 0/0' 'addvlan999'　--master "C:\work\\[MASTER]test.xlsx"<br>
---- Added virtual Port ---  L3SW2,addvlan 999<br>
+--- Virtual Port  added ---  L3SW2,addvlan 999<br>
