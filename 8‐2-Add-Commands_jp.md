@@ -1,3 +1,5 @@
+Masterファイルを直接編集するため、実行前に必ずMasterファイルをバックアップしてください。
+
 ## 本手順でできること
 **CLIから以下のaddコマンドを実行できます**
 - [add ip_address](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-ip_address)
