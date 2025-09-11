@@ -72,9 +72,9 @@
 ## 8. CLI Function
 [8-1. show commands](https://github.com/cisco-open/network-sketcher/wiki/8-1.-show-commands)
 
-[8-2. add コマンド](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands)  * Ver 2.5.3
+[8-2. add commands](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands)  * Ver 2.5.3
 
-[8-3. delete コマンド](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands)  * Ver 2.5.3
+[8-3. delete commands](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands)  * Ver 2.5.3
 
 ## 9. Communication Flow Management *Ver2.5.0 
 [9-1. Export Flow File](https://github.com/cisco-open/network-sketcher/wiki/9%E2%80%901.Exporting-Flow-files) 
