@@ -39,6 +39,7 @@ python [file path]/network_sketcher.py add ip_address [hostname] [layer2_portnam
  ```
 
 * ex.<br>
+
 +BEFORE+ <br>
 #python .\network_sketcher.py show l3_interface<br>
 ['L3SW2', 'GigabitEthernet 0/0', '', 'Vlan100,Vlan200,Vlan300', '']<br>
@@ -58,5 +59,6 @@ python [file path]/network_sketcher.py add virtual_port [hostname] [virtual_port
  ```
 
 * ex.<br>
+
 ＃python .\network_sketcher.py add l2_segment 'L3SW2' 'GigabitEthernet 0/0' 'addvlan999'　--master "C:\work\\[MASTER]test.xlsx"<br>
 --- Virtual Port  added ---  L3SW2,addvlan 999<br>
