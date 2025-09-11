@@ -19,8 +19,24 @@ python [file path]/network_sketcher.py add ip_address [hostname] [layer3_portnam
  ```
 
 * ex.<br>
+
++BEFORE+ <br>
+#python .\network_sketcher.py show l3_interface<br>
+['L3SW1', 'Vlan 100', '', '']<br>
+['L3SW1', 'Vlan 200', '', '']<br>
+['L3SW1', 'Vlan 300', '', '']<br>
+['L3SW2', 'Vlan 100', '', '']<br>
+
++IP Address added+ <br>
 ＃python .\network_sketcher.py add ip_address 'L3SW2' 'Vlan 100' '192.168.100.100/24'　--master "C:\work\\[MASTER]test.xlsx"<br>
 --- IP Address added ---  L3SW2,Vlan 100,192.168.100.100/24<br>
+
++AFTER+ <br>
+#python .\network_sketcher.py show l3_interface<br>
+['L3SW1', 'Vlan 100', '', '']<br>
+['L3SW1', 'Vlan 200', '', '']<br>
+['L3SW1', 'Vlan 300', '', '']<br>
+['L3SW2', 'Vlan 100', '', '192.168.100.100/24']<br>
 
 ## add l2_segment
 インタフェースにVLAN等のレイヤ２セグメントを作成します。１回に１つのレイヤ２セグメントが作成できます。複数のレイヤ２セグメントの作成が可能です。
