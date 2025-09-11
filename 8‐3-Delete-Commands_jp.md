@@ -25,19 +25,19 @@ python [file path]/network_sketcher.py delete ip_address [hostname] [layer3_port
 --- IP Address deleted ---  L3SW2,Vlan 100,192.168.100.100/24<br>
 
 ## delete l2_segment
-インタフェースにVLAN等のレイヤ２セグメントを作成します。１回に１つのレイヤ２セグメントが作成できます。複数のレイヤ２セグメントの作成が可能です。
+インタフェースに設定されたVLAN等のレイヤ２セグメントを削除します。１回に１つのレイヤ２セグメントが削除できます。
  ```bash
 python [file path]/network_sketcher.py delete ip_address [hostname] [layer2_portname] [l2segment_name]　--master [master file path] 
  ```
 
 * ex.<br>
-＃python .\network_sketcher.py add l2_segment 'L3SW2' 'GigabitEthernet 0/0' 'addvlan999'　--master "C:\work\\[MASTER]test.xlsx"<br>
+＃python .\network_sketcher.py delete l2_segment 'L3SW2' 'GigabitEthernet 0/0' 'addvlan999'　--master "C:\work\\[MASTER]test.xlsx"<br>
 --- l2 Segment deleted ---  L3SW2,GigabitEthernet 0/0,addvlan999<br>
 
 ## delete virtual_port
-VLANインタフェース(SVI)等のレイヤ３インタフェースを作成します。
+VLANインタフェース(SVI)等のレイヤ３インタフェースを削除します。
  ```bash
-python [file path]/network_sketcher.py add virtual_port [hostname] [virtual_portname]　--master [master file path] 
+python [file path]/network_sketcher.py delete virtual_port [hostname] [virtual_portname]　--master [master file path] 
  ```
 
 * ex.<br>
