@@ -36,7 +36,7 @@ python [file path]/network_sketcher.py add ip_address [hostname] [layer3_portnam
 ## add l2_segment
 This feature allows you to create Layer 2 segments (such as VLANs) on the interface. You can create one Layer 2 segment at a time, and multiple Layer 2 segments can be created.
  ```bash
-python [file path]/network_sketcher.py add ip_address [hostname] [layer2_portname] [l2segment_name]　--master [master file path] 
+python [file path]/network_sketcher.py add l2_segment [hostname] [layer2_portname] [l2segment_name]　--master [master file path] 
  ```
 
 * ex.<br>
