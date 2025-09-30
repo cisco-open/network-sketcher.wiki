@@ -75,7 +75,7 @@ python [file path]/network_sketcher.py add virtual_port [hostname] [virtual_port
 **+AFTER+ <br>**
 #python .\network_sketcher.py show l2_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['L3SW2', '', 'addvlan 999', '', '']<br>
-['L3SW2', '', 'Vlan 100', 'Vlan100', '']<br>
+['L3SW2', '', 'Vlan 300', 'Vlan300', '']<br>
 
 #python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['L3SW2', 'Vlan 300', '', '']<br>
