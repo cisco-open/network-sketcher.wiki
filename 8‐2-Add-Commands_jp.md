@@ -17,7 +17,7 @@ python [file path]/network_sketcher.py -master [master file path] [command]<br>
 ## add ip_address
 レイヤ３インタフェースにIPアドレスを作成します。１回に１つのIPアドレスが作成できます。繰り返すことで複数のIPアドレスの追加が可能です。
  ```bash
-python [file path]/network_sketcher.py add ip_address [hostname] [layer3_portname] [ip_address/subnetmask] --master [master file path] 
+python [file path]/network_sketcher.py add ip_address [device name] [layer3_portname] [ip_address/subnetmask] --master [master file path] 
  ```
 
 * ex.<br>
@@ -37,7 +37,7 @@ python [file path]/network_sketcher.py add ip_address [hostname] [layer3_portnam
 ## add l2_segment
 インタフェースにVLAN等のレイヤ２セグメントを作成します。１回に１つのレイヤ２セグメントが作成できます。複数のレイヤ２セグメントの作成が可能です。
  ```bash
-python [file path]/network_sketcher.py add ip_address [hostname] [layer2_portname] [l2segment_name]　--master [master file path] 
+python [file path]/network_sketcher.py add ip_address [device name] [layer2_portname] [l2segment_name]　--master [master file path] 
  ```
 
 * ex.<br>
@@ -57,7 +57,7 @@ python [file path]/network_sketcher.py add ip_address [hostname] [layer2_portnam
 ## add virtual_port
 VLANインタフェース(SVI)等のレイヤ３インタフェースを作成します。
  ```bash
-python [file path]/network_sketcher.py add virtual_port [hostname] [virtual_portname] --master [master file path] 
+python [file path]/network_sketcher.py add virtual_port [device name] [virtual_portname] --master [master file path] 
  ```
 
 * ex.<br>
