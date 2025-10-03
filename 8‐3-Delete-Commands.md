@@ -17,7 +17,7 @@ python [file path]/network_sketcher.py -master [master file path] [command]<br>
 ## delete ip_address
 This function deletes the IP address of a Layer 3 interface. You can delete one IP address at a time.
  ```bash
-python [file path]/network_sketcher.py delete ip_address [hostname] [layer3_portname] [ip_address/subnetmask] --master [master file path] 
+python [file path]/network_sketcher.py delete ip_address [device name] [layer3_portname] [ip_address/subnetmask] --master [master file path] 
  ```
 
 * ex.<br>
@@ -37,7 +37,7 @@ python [file path]/network_sketcher.py delete ip_address [hostname] [layer3_port
 ## delete l2_segment
 This function deletes the Layer 2 segment (such as VLAN) configured on the interface. You can delete one Layer 2 segment at a time.
  ```bash
-python [file path]/network_sketcher.py delete ip_address [hostname] [layer2_portname] [l2segment_name] --master [master file path] 
+python [file path]/network_sketcher.py delete ip_address [device name] [layer2_portname] [l2segment_name] --master [master file path] 
  ```
 
 * ex.<br>
@@ -57,7 +57,7 @@ python [file path]/network_sketcher.py delete ip_address [hostname] [layer2_port
 ## delete virtual_port
 This will delete Layer 3 interfaces such as VLAN interfaces (SVIs).
  ```bash
-python [file path]/network_sketcher.py delete virtual_port [hostname] [virtual_portname] --master [master file path] 
+python [file path]/network_sketcher.py delete virtual_port [device name] [virtual_portname] --master [master file path] 
  ```
 
 * ex.<br>
