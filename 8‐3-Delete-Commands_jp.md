@@ -17,7 +17,7 @@ python [file path]/network_sketcher.py -master [master file path] [command]<br>
 ## delete ip_address
 レイヤ３インタフェースのIPアドレスを削除します。１回に１つのIPアドレスが削除できます。
  ```bash
-python [file path]/network_sketcher.py delete ip_address [hostname] [layer3_portname] [ip_address/subnetmask] --master [master file path] 
+python [file path]/network_sketcher.py delete ip_address [device name] [layer3_portname] [ip_address/subnetmask] --master [master file path] 
  ```
 
 * ex.<br>
@@ -37,7 +37,7 @@ python [file path]/network_sketcher.py delete ip_address [hostname] [layer3_port
 ## delete l2_segment
 インタフェースに設定されたVLAN等のレイヤ２セグメントを削除します。１回に１つのレイヤ２セグメントが削除できます。
  ```bash
-python [file path]/network_sketcher.py delete ip_address [hostname] [layer2_portname] [l2segment_name] --master [master file path] 
+python [file path]/network_sketcher.py delete ip_address [device name] [layer2_portname] [l2segment_name] --master [master file path] 
  ```
 
 * ex.<br>
@@ -57,7 +57,7 @@ python [file path]/network_sketcher.py delete ip_address [hostname] [layer2_port
 ## delete virtual_port
 VLANインタフェース(SVI)等のレイヤ３インタフェースを削除します。
  ```bash
-python [file path]/network_sketcher.py delete virtual_port [hostname] [virtual_portname] --master [master file path] 
+python [file path]/network_sketcher.py delete virtual_port [device name] [virtual_portname] --master [master file path] 
  ```
 
 * ex.<br>
