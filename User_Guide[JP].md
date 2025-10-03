@@ -73,6 +73,8 @@
 
 [8-3. delete コマンド](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands_jp)  * Ver 2.5.3
 
+8-4. rename コマンド * Ver 2.5.4
+
 ## 9. 通信フロー管理　*Ver2.5.0
 [9-1. Flowファイルのエクスポート](https://github.com/cisco-open/network-sketcher/wiki/9%E2%80%901.Exporting-Flow-files_jp)
 
