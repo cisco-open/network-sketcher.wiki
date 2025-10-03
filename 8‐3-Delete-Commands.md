@@ -46,7 +46,7 @@ python [file path]/network_sketcher.py delete ip_address [device name] [layer2_p
 #python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['L3SW2', 'GigabitEthernet 0/0', '', 'Vlan100,Vlan200,Vlan300,addvlan999', '']<br>
 
-**+l2_segment deleteed+ <br>**
+**+l2_segment deleted+ <br>**
 ＃python .\network_sketcher.py delete l2_segment 'L3SW2' 'GigabitEthernet 0/0' 'addvlan999' --master "C:\work\\[MASTER]test.xlsx"<br>
 --- l2 Segment deleted ---  L3SW2,GigabitEthernet 0/0,addvlan999<br>
 
