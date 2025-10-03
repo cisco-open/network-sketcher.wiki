@@ -2,8 +2,8 @@
 
 ## 本手順でできること
 **CLIから以下のdeleteコマンドを実行できます**
-- [rename device_name](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%904-Rename-Commands_jp/rename-device_name)
-- [rename port_name](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%904-Rename-Commands_jp/rename-port_name)
+- [rename device_name](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%904-Rename-Commands_jp#rename-device_name)
+- [rename port_name](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%904-Rename-Commands_jp#rename-port_name)
 
 ## 基本構文
  ```bash
