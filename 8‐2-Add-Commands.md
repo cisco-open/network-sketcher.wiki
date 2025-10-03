@@ -16,7 +16,7 @@ python [file path]/network_sketcher.py -master [master file path] [command]<br>
 ## add ip_address
 This process allows you to create an IP address for a Layer 3 interface. You can create one IP address at a time; by repeating the process, you can add multiple IP addresses.
  ```bash
-python [file path]/network_sketcher.py add ip_address [hostname] [layer3_portname] [ip_address/subnetmask] --master [master file path] 
+python [file path]/network_sketcher.py add ip_address [device name] [layer3_portname] [ip_address/subnetmask] --master [master file path] 
  ```
 
 * ex.<br>
@@ -36,7 +36,7 @@ python [file path]/network_sketcher.py add ip_address [hostname] [layer3_portnam
 ## add l2_segment
 This feature allows you to create Layer 2 segments (such as VLANs) on the interface. You can create one Layer 2 segment at a time, and multiple Layer 2 segments can be created.
  ```bash
-python [file path]/network_sketcher.py add l2_segment [hostname] [layer2_portname] [l2segment_name]　--master [master file path] 
+python [file path]/network_sketcher.py add l2_segment [device name] [layer2_portname] [l2segment_name]　--master [master file path] 
  ```
 
 * ex.<br>
@@ -56,7 +56,7 @@ python [file path]/network_sketcher.py add l2_segment [hostname] [layer2_portnam
 ## add virtual_port
 We will create Layer 3 interfaces, such as VLAN interfaces (SVIs).
  ```bash
-python [file path]/network_sketcher.py add virtual_port [hostname] [virtual_portname] --master [master file path] 
+python [file path]/network_sketcher.py add virtual_port [device name] [virtual_portname] --master [master file path] 
  ```
 
 * ex.<br>
