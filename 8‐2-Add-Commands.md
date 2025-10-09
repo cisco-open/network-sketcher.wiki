@@ -87,7 +87,7 @@ python [file path]/network_sketcher.py add portchannel [device name] [layer1_por
 
 
 ## add virtual_port
-Create Layer 3 virtual interfaces, such as VLAN interfaces (SVIs).
+Create Layer 3 virtual interfaces, such as VLAN interfaces (SVIs).After creating a virtual port, it will be in loopback address state, so if you want to connect to a layer 2 segment such as a VLAN, execute the add l2_segment command to connect the created virtual port to the l2_segment.
  ```bash
 python [file path]/network_sketcher.py add virtual_port [device name] [virtual_portname] --master [master file path] 
  ```
