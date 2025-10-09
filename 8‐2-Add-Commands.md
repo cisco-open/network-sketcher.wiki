@@ -87,7 +87,7 @@ python [file path]/network_sketcher.py add portchannel [device name] [layer1_por
 
 
 ## add virtual_port
-We will create Layer 3 interfaces, such as VLAN interfaces (SVIs).
+Create Layer 3 virtual interfaces, such as VLAN interfaces (SVIs).
  ```bash
 python [file path]/network_sketcher.py add virtual_port [device name] [virtual_portname] --master [master file path] 
  ```
