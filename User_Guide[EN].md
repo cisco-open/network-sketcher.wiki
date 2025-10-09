@@ -76,7 +76,7 @@
 
 [8-3. delete commands](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands)  * Ver 2.5.4
 
-8-4. rename commands * Scheduled for Ver 2.5.4
+[8-4. rename commands](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%904.-Rename-Commands) * Ver 2.5.4
 
 ## 9. Communication Flow Management *Ver2.5.0 
 [9-1. Export Flow File](https://github.com/cisco-open/network-sketcher/wiki/9%E2%80%901.Exporting-Flow-files) 
