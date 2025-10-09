@@ -56,7 +56,7 @@ python [file path]/network_sketcher.py add ip_address [device name] [layer2_port
 ['L3SW2', 'GigabitEthernet 0/0', '', 'Vlan100,Vlan200,Vlan300,addvlan999', '']<br>
 
 ## add portchannel
-レイヤ1インタフェースにポートチャネルを作成します。
+レイヤ1インタフェースにポートチャネル(LAG)を作成します。
  ```bash
 python [file path]/network_sketcher.py add portchannel [device name] [layer1_portname] [portchannel_name]　--master [master file path] 
  ```
