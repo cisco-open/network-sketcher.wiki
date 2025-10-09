@@ -4,7 +4,7 @@
 **CLIから以下のaddコマンドを実行できます**
 - [add ip_address](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-ip_address)
 - [add l2_segment](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-l2_segment)
-- add portchannel
+- [add portchannel](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-portchannel)
 - [add virtual_port](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-virtual_port)
 
 ## 基本構文
