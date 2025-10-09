@@ -83,11 +83,9 @@ python [file path]/network_sketcher.py delete portchannel [device name] [layer1_
 ['L3SW1', 'GigabitEthernet 0/0', '', '', '']<br>
 ['L3SW1', 'GigabitEthernet 0/1', '', '', '']<br>
 
-
 #python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['L3SW1', 'GigabitEthernet 0/0', '', '']<br>
 ['L3SW1', 'GigabitEthernet 0/1', '', '']<br>
-
 
 ## delete virtual_port
 VLANインタフェース(SVI)等のレイヤ３インタフェースを削除します。ポートチャネルの削除はできません。
