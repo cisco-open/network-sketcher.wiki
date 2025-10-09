@@ -90,7 +90,7 @@ python [file path]/network_sketcher.py delete portchannel [device name] [layer1_
 
 
 ## delete virtual_port
-VLANインタフェース(SVI)等のレイヤ３インタフェースを削除します。
+VLANインタフェース(SVI)等のレイヤ３インタフェースを削除します。ポートチャネルの削除はできません。
  ```bash
 python [file path]/network_sketcher.py delete virtual_port [device name] [virtual_portname] --master [master file path] 
  ```
