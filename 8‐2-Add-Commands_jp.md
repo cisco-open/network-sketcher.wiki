@@ -4,6 +4,7 @@
 **CLIから以下のaddコマンドを実行できます**
 - [add ip_address](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-ip_address)
 - [add l2_segment](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-l2_segment)
+- add portchannel
 - [add virtual_port](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-virtual_port)
 
 ## 基本構文
@@ -53,6 +54,37 @@ python [file path]/network_sketcher.py add ip_address [device name] [layer2_port
 **+AFTER+ <br>**
 #python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['L3SW2', 'GigabitEthernet 0/0', '', 'Vlan100,Vlan200,Vlan300,addvlan999', '']<br>
+
+## add portchannel
+レイヤ1インタフェースにポートチャネルを作成します。
+ ```bash
+python [file path]/network_sketcher.py add portchannel [device name] [layer1_portname] [portchannel_name]　--master [master file path] 
+ ```
+
+* ex.<br>
+
+**+BEFORE+ <br>**
+#python .\network_sketcher.py show l2_interface --master "C:\work\\[MASTER]test.xlsx"<br>
+['L3SW1', 'GigabitEthernet 0/0', '', '', '']<br>
+['L3SW1', 'GigabitEthernet 0/1', '', '', '']<br>
+
+#python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
+['L3SW1', 'GigabitEthernet 0/0', '', '']<br>
+['L3SW1', 'GigabitEthernet 0/1', '', '']<br>
+
+**+portchannel added+ <br>**
+＃python .\network_sketcher.py add portchannel 'L3SW1' 'GigabitEthernet 0/0' 'PortChannel 1' --master "C:\work\\[MASTER]test.xlsx"<br>
+--- portchannel added ---  L3SW1,GigabitEthernet 0/0,PortChannel 1<br>
+＃python .\network_sketcher.py add portchannel 'L3SW1' 'GigabitEthernet 0/1' 'PortChannel 1' --master "C:\work\\[MASTER]test.xlsx"<br>
+--- portchannel added ---  L3SW1,GigabitEthernet 0/1,PortChannel 1<br>
+
+**+AFTER+ <br>**
+#python .\network_sketcher.py show l2_interface --master "C:\work\\[MASTER]test.xlsx"<br>
+['L3SW1', 'GigabitEthernet 0/0', 'PortChannel 1', '', '']<br>
+['L3SW1', 'GigabitEthernet 0/1', 'PortChannel 1', '', '']<br>
+
+#python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
+['L3SW1', 'PortChannel 1', '', '']<br>
 
 ## add virtual_port
 VLANインタフェース(SVI)等のレイヤ３インタフェースを作成します。
