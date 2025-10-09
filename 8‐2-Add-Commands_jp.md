@@ -87,7 +87,7 @@ python [file path]/network_sketcher.py add portchannel [device name] [layer1_por
 ['L3SW1', 'PortChannel 1', '', '']<br>
 
 ## add virtual_port
-VLAN インターフェイス (SVI) などのレイヤー 3 インターフェイスを作成します。
+VLAN インターフェイス (SVI) などのレイヤー 3 インターフェイスを作成します。virtual port作成後は、ループバックアドレスの状態となるため、VLANなどのレイヤ２セグメントと接続する場合は、追加でadd l2_segmentコマンドを実施し、作成したvirtual portとl2_segmentを接続してください。
  ```bash
 python [file path]/network_sketcher.py add virtual_port [device name] [virtual_portname] --master [master file path] 
  ```
