@@ -4,6 +4,7 @@
 **CLIから以下のdeleteコマンドを実行できます**
 - [delete ip_address](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands_jp#delete-ip_address)
 - [delete l2_segment](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands_jp#delete-l2_segment)
+- delete portchannel
 - [delete virtual_port](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands_jp#delete-virtual_port)
 
 ## 基本構文
@@ -53,6 +54,40 @@ python [file path]/network_sketcher.py delete ip_address [device name] [layer2_p
 **+AFTER+ <br>**
 #python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['L3SW2', 'GigabitEthernet 0/0', '', 'Vlan100,Vlan200,Vlan300', '']<br>
+
+## delete portchannel
+レイヤ１インタフェースに設定されたポートチャネル(LAG)を削除します。ポートチャネルに設定されているレイヤ２セグメントも一緒に削除されます。
+ ```bash
+python [file path]/network_sketcher.py delete portchannel [device name] [layer1_portname] --master [master file path] 
+ ```
+
+* ex.<br>
+
+**+BEFORE+ <br>**
+#python .\network_sketcher.py show l2_interface --master "C:\work\\[MASTER]test.xlsx"<br>
+['L3SW1', 'GigabitEthernet 0/0', 'PortChannel 1', 'vlan1', '']<br>
+['L3SW1', 'GigabitEthernet 0/1', 'PortChannel 1', 'vlan1', '']<br>
+
+#python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
+['L3SW1', 'PortChannel 1', '', '']<br>
+
+**+portchannel deleted+ <br>**
+＃python .\network_sketcher.py delete portchannel 'L3SW1' 'GigabitEthernet 0/0' --master "C:\work\\[MASTER]test.xlsx"<br>
+--- portchannel deleted ---  L3SW1,GigabitEthernet 0/0,PortChannel 1<br>
+
+＃python .\network_sketcher.py delete portchannel 'L3SW1' 'GigabitEthernet 0/1' --master "C:\work\\[MASTER]test.xlsx"<br>
+--- portchannel deleted ---  L3SW1,GigabitEthernet 0/1,PortChannel 1<br>
+
+**+AFTER+ <br>**
+#python .\network_sketcher.py show l2_interface --master "C:\work\\[MASTER]test.xlsx"<br>
+['L3SW1', 'GigabitEthernet 0/0', '', '', '']<br>
+['L3SW1', 'GigabitEthernet 0/1', '', '', '']<br>
+
+
+#python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
+['L3SW1', 'GigabitEthernet 0/0', '', '']<br>
+['L3SW1', 'GigabitEthernet 0/1', '', '']<br>
+
 
 ## delete virtual_port
 VLANインタフェース(SVI)等のレイヤ３インタフェースを削除します。
