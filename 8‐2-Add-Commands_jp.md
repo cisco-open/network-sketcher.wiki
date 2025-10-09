@@ -87,7 +87,7 @@ python [file path]/network_sketcher.py add portchannel [device name] [layer1_por
 ['L3SW1', 'PortChannel 1', '', '']<br>
 
 ## add virtual_port
-VLANインタフェース(SVI)等のレイヤ３インタフェースを作成します。
+Create a port channel (LAG) on the Layer 1 interface.
  ```bash
 python [file path]/network_sketcher.py add virtual_port [device name] [virtual_portname] --master [master file path] 
  ```
