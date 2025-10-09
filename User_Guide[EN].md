@@ -72,9 +72,9 @@
 ## 8. CLI Function
 [8-1. show commands](https://github.com/cisco-open/network-sketcher/wiki/8-1.-show-commands)
 
-[8-2. add commands](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands)  * Ver 2.5.3
+[8-2. add commands](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands)  * Ver 2.5.4
 
-[8-3. delete commands](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands)  * Ver 2.5.3
+[8-3. delete commands](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands)  * Ver 2.5.4
 
 8-4. rename commands * Scheduled for Ver 2.5.4
 
