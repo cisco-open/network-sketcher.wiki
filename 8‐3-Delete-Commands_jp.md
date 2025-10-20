@@ -6,7 +6,7 @@
 - [delete l2_segment](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands_jp#delete-l2_segment)
 - [delete portchannel](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands_jp#delete-portchannel)
 - [delete virtual_port](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands_jp#delete-virtual_port)
-delete vport_l2_direct_binding
+- [delete vport_l2_direct_binding](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands_jp#delete-vport_l2_direct_binding)
 
 
 ## 基本構文
