@@ -106,8 +106,8 @@ python [file path]/network_sketcher.py delete virtual_port [device name] [virtua
 ['L3SW2', 'Vlan 300', '', '']<br>
 ['L3SW2', 'addvlan 999', '', '']<br>
 
-**+virtual_port added+ <br>**
-＃python .\network_sketcher.py delete l2_segment 'L3SW2' 'GigabitEthernet 0/0' 'addvlan999' --master "C:\work\\[MASTER]test.xlsx"<br>
+**+virtual_port deleted+ <br>**
+＃python .\network_sketcher.py delete l2_segment 'L3SW2' 'addvlan 999' --master "C:\work\\[MASTER]test.xlsx"<br>
 --- Virtual Port deleted ---  L3SW2,addvlan 999<br>
 
 **+AFTER+ <br>**
@@ -129,8 +129,8 @@ python [file path]/network_sketcher.py delete vport_l2_direct_binding [device na
 #python .\network_sketcher.py show l2_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['Catalyst 3560', 'GigabitEthernet 0/0', 'GigabitEthernet 0/0.100', '', 'vlan100']<br>
 
-**+virtual_port added+ <br>**
-＃python .\network_sketcher.py dd vport_l2_direct_binding "Catalyst 3560" "GigabitEthernet 0/0.100" vlan100 --master "C:\work\\[MASTER]test.xlsx"<br>
+**+virtual_port deleted+ <br>**
+＃python .\network_sketcher.py delete vport_l2_direct_binding "Catalyst 3560" "GigabitEthernet 0/0.100" vlan100 --master "C:\work\\[MASTER]test.xlsx"<br>
 --- vport_l2_direct_binding deleted ---  Catalyst 3560,GigabitEthernet 0/0.100,vlan100<br>
 
 **+AFTER+ <br>**
