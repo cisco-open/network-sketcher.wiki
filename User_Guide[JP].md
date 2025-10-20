@@ -69,11 +69,11 @@
 ## 8. CLI機能
 [8-1. show コマンド](https://github.com/cisco-open/network-sketcher/wiki/8-1.-show-commands_jp)
 
-[8-2. add コマンド](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp)  * Ver 2.5.4
+[8-2. add コマンド](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp)  * Ver 2.5.5
 
-[8-3. delete コマンド](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands_jp)  * Ver 2.5.4
+[8-3. delete コマンド](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands_jp)  * Ver 2.5.5
 
-[8-4. rename コマンド](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%904.-Rename-Commands_jp) * Ver 2.5.4
+[8-4. rename コマンド](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%904.-Rename-Commands_jp) * Ver 2.5.5
 
 ## 9. 通信フロー管理　*Ver2.5.0
 [9-1. Flowファイルのエクスポート](https://github.com/cisco-open/network-sketcher/wiki/9%E2%80%901.Exporting-Flow-files_jp)
