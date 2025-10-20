@@ -103,7 +103,7 @@ python [file path]/network_sketcher.py add virtual_port [device name] [virtual_p
 ['L3SW2', 'Vlan 300', '', '']<br>
 
 **+virtual_port added+ <br>**
-＃python .\network_sketcher.py add l2_segment 'L3SW2' 'GigabitEthernet 0/0' 'addvlan999' --master "C:\work\\[MASTER]test.xlsx"<br>
+＃python .\network_sketcher.py add virtual_port 'L3SW2' 'addvlan 999' --master "C:\work\\[MASTER]test.xlsx"<br>
 --- Virtual Port  added ---  L3SW2,addvlan 999<br>
 
 **+AFTER+ <br>**
@@ -127,7 +127,7 @@ python [file path]/network_sketcher.py add vport_l2_direct_binding [device name]
 ['Catalyst 3560', 'GigabitEthernet 0/0', 'GigabitEthernet 0/0.100', '', '']<br>
 
 **+virtual_port added+ <br>**
-＃python .\network_sketcher.py dd vport_l2_direct_binding "Catalyst 3560" "GigabitEthernet 0/0.100" vlan100 --master "C:\work\\[MASTER]test.xlsx"<br>
+＃python .\network_sketcher.py add vport_l2_direct_binding "Catalyst 3560" "GigabitEthernet 0/0.100" vlan100 --master "C:\work\\[MASTER]test.xlsx"<br>
 --- vport_l2_direct_binding added ---  Catalyst 3560,GigabitEthernet 0/0.100,vlan100<br>
 
 **+AFTER+ <br>**
