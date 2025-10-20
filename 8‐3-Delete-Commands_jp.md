@@ -107,7 +107,7 @@ python [file path]/network_sketcher.py delete virtual_port [device name] [virtua
 ['L3SW2', 'addvlan 999', '', '']<br>
 
 **+virtual_port deleted+ <br>**
-＃python .\network_sketcher.py delete l2_segment 'L3SW2' 'addvlan 999' --master "C:\work\\[MASTER]test.xlsx"<br>
+＃python .\network_sketcher.py delete virtual_port 'L3SW2' 'addvlan 999' --master "C:\work\\[MASTER]test.xlsx"<br>
 --- Virtual Port deleted ---  L3SW2,addvlan 999<br>
 
 **+AFTER+ <br>**
