@@ -6,6 +6,7 @@
 - [delete l2_segment](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands_jp#delete-l2_segment)
 - [delete portchannel](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands_jp#delete-portchannel)
 - [delete virtual_port](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands_jp#delete-virtual_port)
+- delete vport_l1if_direct_binding
 - [delete vport_l2_direct_binding](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands_jp#delete-vport_l2_direct_binding)
 
 
@@ -116,6 +117,26 @@ python [file path]/network_sketcher.py delete virtual_port [device name] [virtua
 
 #python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['L3SW2', 'Vlan 300', '', '']<br>
+
+## delete vport_l1if_direct_binding
+レイヤ１ポートと接続されたVirtual Portを削除します。このコマンドによりVirtual portに接続されたVLANなどのレイヤ２要素も削除されます。
+
+ ```bash
+python [file path]/network_sketcher.py delete vport_l1if_direct_binding [device name] [l2_name_direct_binding] --master [master file path] 
+ ```
+* ex.<br>
+
+**+BEFORE+ <br>**
+#python .\network_sketcher.py show l2_interface --master "C:\work\\[MASTER]test.xlsx"<br>
+['Catalyst 3560', 'GigabitEthernet 0/0', 'GigabitEthernet 0/0.100', '', 'vlan100']<br>
+
+**+vport_l1if_direct_binding deleted+ <br>**
+＃python .\network_sketcher.py delete vport_l1if_direct_binding "Catalyst 3560" "GigabitEthernet 0/0.100" --master "C:\work\\[MASTER]test.xlsx"<br>
+--- vport_l1if_direct_binding deleted ---  Catalyst 3560,GigabitEthernet 0/0.100,vlan100<br>
+
+**+AFTER+ <br>**
+#python .\network_sketcher.py show l2_interface --master "C:\work\\[MASTER]test.xlsx"<br>
+['Catalyst 3560', 'GigabitEthernet 0/0', '', '', '']<br>
 
 ## delete vport_l2_direct_binding
 Virtualポートで直接VLAN(l2_segment)のようなレイヤ２を送受信する要素を削除します。
