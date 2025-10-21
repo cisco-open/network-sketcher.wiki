@@ -6,7 +6,7 @@
 - [delete l2_segment](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands_jp#delete-l2_segment)
 - [delete portchannel](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands_jp#delete-portchannel)
 - [delete virtual_port](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands_jp#delete-virtual_port)
-- delete vport_l1if_direct_binding
+- [delete vport_l1if_direct_binding](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands_jp#delete-vport_l1if_direct_binding)
 - [delete vport_l2_direct_binding](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands_jp#delete-vport_l2_direct_binding)
 
 
@@ -122,7 +122,7 @@ python [file path]/network_sketcher.py delete virtual_port [device name] [virtua
 レイヤ１ポートと接続されたVirtual Portを削除します。このコマンドによりVirtual portに接続されたVLANなどのレイヤ２要素も削除されます。
 
  ```bash
-python [file path]/network_sketcher.py delete vport_l1if_direct_binding [device name] [l2_name_direct_binding] --master [master file path] 
+python [file path]/network_sketcher.py delete vport_l1if_direct_binding [device name] [vport_name_direct_binding] --master [master file path] 
  ```
 * ex.<br>
 
