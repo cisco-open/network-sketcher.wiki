@@ -10,7 +10,7 @@
 
 [1-3. スターターセットの生成](https://github.com/cisco-open/network-sketcher/wiki/1%E2%80%903.-generating-a-starter-set_jp)
 
-1-4. 他システムのデータをマスタファイルに変換(Visio, draw.io, NetBox and CML) *Ver. 2.6.0 planned
+[1-4. 他システムのデータをマスタファイルに変換(Visio, draw.io, NetBox and CML)](https://github.com/cisco-open/network-sketcher/wiki/1%E2%80%904.-Convert-data-from-other-systems-into-master-files-(Visio,-draw.io,-NetBox-and-CML)_jp) *Ver. 2.6.0 planned
 
 1-5. 汎用AI(LLM)の活用例(Config作成、Config反映、分析等) *Ver. 2.6.0 planned
 
