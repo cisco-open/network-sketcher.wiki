@@ -11,9 +11,9 @@
 
 [1-3. Generating a starter set](https://github.com/cisco-open/network-sketcher/wiki/1%E2%80%903.-generating-a-starter-set)
 
-[1-4. Convert data from other systems into master files (Visio, draw.io, NetBox and CML)](https://github.com/cisco-open/network-sketcher/wiki/1%E2%80%904.-Convert-data-from-other-systems-into-master-files-(Visio,-draw.io,-NetBox-and-CML)_en) *Ver. 2.6.0 planned
+[1-4. Convert data from other systems into master files (Visio, draw.io, NetBox and CML)](https://github.com/cisco-open/network-sketcher/wiki/1%E2%80%904.-Convert-data-from-other-systems-into-master-files-(Visio,-draw.io,-NetBox-and-CML)_en) *Ver. 2.6.0
 
-[1-5. Examples of general-purpose AI (LLM) usage (config creation, config reflection, analysis, etc.)](https://github.com/cisco-open/network-sketcher/wiki/1%E2%80%905.-Examples-of-General%E2%80%90Purpose-AI-(LLM)-usage-(config-creation,-config-reflection,-analysis,-etc.)_en) *Ver. 2.6.0 planned
+[1-5. Examples of general-purpose AI (LLM) usage (config creation, config reflection, analysis, etc.)](https://github.com/cisco-open/network-sketcher/wiki/1%E2%80%905.-Examples-of-General%E2%80%90Purpose-AI-(LLM)-usage-(config-creation,-config-reflection,-analysis,-etc.)_en) *Ver. 2.6.0
 
 ## 2. Generation
 
@@ -64,7 +64,6 @@
 
 
 ## 7. Extentions
-[7-1. Convert CML configuration file (yaml) to Network Sketcher master file](https://github.com/cisco-open/network-sketcher/wiki/7-1.-Convert-CML-configuration-file-(yaml)-to-Network-Sketcher-master-file) 
 
 [7-2. Automatic IP address assignment](https://github.com/cisco-open/network-sketcher/wiki/7-2.-Automatic-IP-address-assignment)  
 
