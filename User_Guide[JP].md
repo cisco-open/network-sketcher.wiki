@@ -10,6 +10,10 @@
 
 [1-3. スターターセットの生成](https://github.com/cisco-open/network-sketcher/wiki/1%E2%80%903.-generating-a-starter-set_jp)
 
+1-4. 他システムのデータをマスタファイルに変換(Visio, draw.io, NetBox and CML) *Ver. 2.6.0 planned
+
+1-5. 汎用AI(LLM)の活用例(Config作成、Config反映、分析等) *Ver. 2.6.0 planned
+
 ## 2. 生成
 
 [2-1. L1構成図の生成](https://github.com/cisco-open/network-sketcher/wiki/2%E2%80%901.-generation-of-L1-diagram_jp)
@@ -64,18 +68,18 @@
 
 [7-3. IPアドレス表のエクスポート](https://github.com/cisco-open/network-sketcher/wiki/7-3.-Export-IP-address-table_jp)
 
-[7-4. AI Contextのエクスポート](https://github.com/cisco-open/network-sketcher/wiki/7%E2%80%904.-Export-AI-Context_jp) * Ver 2.5.2
+[7-4. AI Contextのエクスポート](https://github.com/cisco-open/network-sketcher/wiki/7%E2%80%904.-Export-AI-Context_jp) 
 
 ## 8. CLI機能
 [8-1. show コマンド](https://github.com/cisco-open/network-sketcher/wiki/8-1.-show-commands_jp)
 
-[8-2. add コマンド](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp)  * Ver 2.5.5
+[8-2. add コマンド](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp) 
 
-[8-3. delete コマンド](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands_jp)  * Ver 2.5.5
+[8-3. delete コマンド](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands_jp) 
 
-[8-4. rename コマンド](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%904.-Rename-Commands_jp) * Ver 2.5.5
+[8-4. rename コマンド](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%904.-Rename-Commands_jp) 
 
-## 9. 通信フロー管理　*Ver2.5.0
+## 9. 通信フロー管理
 [9-1. Flowファイルのエクスポート](https://github.com/cisco-open/network-sketcher/wiki/9%E2%80%901.Exporting-Flow-files_jp)
 
 [9-2. Flowファイルの編集](https://github.com/cisco-open/network-sketcher/wiki/9%E2%80%902.Editing-Flow-Files_jp)
@@ -84,7 +88,7 @@
 
 [9-4. 構成図ファイルへの通信フロー追記](https://github.com/cisco-open/network-sketcher/wiki/9%E2%80%904.adding-communication-flows-to-the-diagram-file_jp)
 
-[9-5. デバイス単位の通信フロー表のエクスポート](https://github.com/cisco-open/network-sketcher/wiki/9%E2%80%905.-export_per_device_flow_table_jp)　*Ver2.5.1
+[9-5. デバイス単位の通信フロー表のエクスポート](https://github.com/cisco-open/network-sketcher/wiki/9%E2%80%905.-export_per_device_flow_table_jp)
 
 ## 参考情報
 [A-1. 最大用紙サイズを超えたPPTの図形をExcelへ貼り付ける手順](https://github.com/cisco-open/network-sketcher/wiki/A-1.-Procedure-for-pasting-PPT-figures-that-exceed-the-maximum-paper-size-into-Excel_jp)
