@@ -69,18 +69,18 @@
 
 [7-3. Export IP address table](https://github.com/cisco-open/network-sketcher/wiki/7-3.-Export-IP-address-table) 
 
-[7-4. Export AI Context](https://github.com/cisco-open/network-sketcher/wiki/7%E2%80%904.-Export-AI-Context) * Ver 2.5.2
+[7-4. Export AI Context](https://github.com/cisco-open/network-sketcher/wiki/7%E2%80%904.-Export-AI-Context)
 
 ## 8. CLI Function
 [8-1. show commands](https://github.com/cisco-open/network-sketcher/wiki/8-1.-show-commands)
 
-[8-2. add commands](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands)  * Ver 2.5.5
+[8-2. add commands](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands)
 
-[8-3. delete commands](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands)  * Ver 2.5.5
+[8-3. delete commands](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands)
 
-[8-4. rename commands](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%904.-Rename-Commands) * Ver 2.5.5
+[8-4. rename commands](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%904.-Rename-Commands)
 
-## 9. Communication Flow Management *Ver2.5.0 
+## 9. Communication Flow Management
 [9-1. Export Flow File](https://github.com/cisco-open/network-sketcher/wiki/9%E2%80%901.Exporting-Flow-files) 
 
 [9-2. Edit Flow file](https://github.com/cisco-open/network-sketcher/wiki/9%E2%80%902.Editing-Flow-Files) 
@@ -89,7 +89,7 @@
 
 [9-4. Add communication flows to the configuration file](https://github.com/cisco-open/network-sketcher/wiki/9%E2%80%904.adding-communication-flows-to-the-diagram-file)
 
-[9.5. Export per-device communication flow table](https://github.com/cisco-open/network-sketcher/wiki/9%E2%80%905.export_per_device_flow_table)  *Ver2.5.1
+[9.5. Export per-device communication flow table](https://github.com/cisco-open/network-sketcher/wiki/9%E2%80%905.export_per_device_flow_table)  
 
 ## Appendix
 [A-1. Procedure for pasting PPT figures that exceed the maximum paper size into Excel](https://github.com/cisco-open/network-sketcher/wiki/A-1.-Procedure-for-pasting-PPT-figures-that-exceed-the-maximum-paper-size-into-Excel)
