@@ -91,5 +91,3 @@
 
 ## 参考情報
 [A-1. Power Point構成図を他の形式に変換する方法](https://github.com/cisco-open/network-sketcher/wiki/A-1.-How-to-convert-PPT-diagrams-to-other-formats_jp)
-
-A-2. ブロードキャストドメイン構成の条件　*TBD
