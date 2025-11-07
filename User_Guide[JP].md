@@ -90,4 +90,4 @@
 [9-5. デバイス単位の通信フロー表のエクスポート](https://github.com/cisco-open/network-sketcher/wiki/9%E2%80%905.-export_per_device_flow_table_jp)
 
 ## 参考情報
-[A-1. Power Point構成図を他の形式に変換する方法](https://github.com/cisco-open/network-sketcher/wiki/A-1.-How-to-convert-PPT-diagrams-to-other-formats_jp)  * Ver 2.6.0
+[A-1. Power Point構成図を他の形式に変換する方法(Visio, draw.io, Excel)](https://github.com/cisco-open/network-sketcher/wiki/A-1.-How-to-convert-PPT-diagrams-to-other-formats_jp)  * Ver 2.6.0
