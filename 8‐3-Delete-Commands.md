@@ -40,7 +40,7 @@ python [file path]/network_sketcher.py delete ip_address [device name] [layer3_p
 ## delete l2_segment
 This function deletes the Layer 2 segment (such as VLAN) configured on the interface. You can delete one Layer 2 segment at a time.
  ```bash
-python [file path]/network_sketcher.py delete ip_address [device name] [layer2_portname] [l2segment_name] --master [master file path] 
+python [file path]/network_sketcher.py delete l2_segment [device name] [layer2_portname] [l2segment_name] --master [master file path] 
  ```
 
 * ex.<br>
