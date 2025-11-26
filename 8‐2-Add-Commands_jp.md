@@ -40,7 +40,7 @@ python [file path]/network_sketcher.py add ip_address [device name] [layer3_port
 ## add l2_segment
 インタフェースにVLAN等のレイヤ２セグメントを作成します。１回に１つのレイヤ２セグメントが作成できます。複数のレイヤ２セグメントの作成が可能です。
  ```bash
-python [file path]/network_sketcher.py add add l2_segment [device name] [layer2_portname] [l2segment_name]　--master [master file path] 
+python [file path]/network_sketcher.py add l2_segment [device name] [layer2_portname] [l2segment_name]　--master [master file path] 
  ```
 
 * ex.<br>
