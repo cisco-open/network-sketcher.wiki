@@ -28,7 +28,7 @@ python [file path]/network_sketcher.py -master [master file path] [command]<br>
 
 
  ```bash
-python [file path]/network_sketcher.py add area_location "[['area1','area2'],['area3','area4']]" --master [master file path]
+python [file path]/network_sketcher.py add area_location "[['area_name1','area_name2'],['area_name3','area_name4']]" --master [master file path]
  ```
 * ex.<br>
 
@@ -55,9 +55,8 @@ New area layout:<br>
 
 [Tips]
 * すべての既存エリアは新しいレイアウトに含める必要があります
-* 新しいエリアには自動的にデフォルトデバイスが追加されます(通常エリア: [area_name]_device_、waypointエリア: [area_name]から_wp_を除いた名前)
+* 新しいエリアには自動的にデフォルトデバイスが追加されます(通常エリア: [area_name]\_device\_、waypointエリア: [area_name]から_wp_を除いた名前)
 * Waypoint専用エリア(_wp_で終わるエリア名)を横に連続して配置することはできません
-* 隣接する2つの通常エリア間には自動的に空セルが挿入されます
 
 ## add device
 
@@ -83,8 +82,8 @@ RIGHT_WITH_GRID : 基準デバイスの右に列を追加して配置<br>
 * ex.<br>
 
 +BEFORE+ <br>
-#python .\network_sketcher.py show device --master "C:\work\[MASTER]test.xlsx"<br>
-['SW-1', 'SW-2', 'SW-3']<br>
+#python .\network_sketcher.py show device_locatoin --master "C:\work\[MASTER]test.xlsx"<br>
+<code>['_tmp_', [['sw2', 'sw3']]]</code><br>
 
 
 +device added+ <br>
@@ -94,14 +93,13 @@ RIGHT_WITH_GRID : 基準デバイスの右に列を追加して配置<br>
 
 +AFTER+ <br>
 #python .\network_sketcher.py show device --master "C:\work\[MASTER]test.xlsx"<br>
-['SW-1', 'SW-2', 'SW-4', 'SW-3']<br>
+['SW-2', 'SW-4', 'SW-3']<br>
 
 
 [Tips]
 
 * 追加するデバイス名は既存のデバイス名と重複できません
 * waypointエリアに配置されているデバイスを基準にすることはできません
-* _WITH_GRIDオプションは、既存のグリッドに空きスペースがない場合に自動的に適用されます
 
 
 ## add device_location
@@ -110,7 +108,7 @@ RIGHT_WITH_GRID : 基準デバイスの右に列を追加して配置<br>
 
 
  ```bash
-python [file path]/network_sketcher.py add device_location "['area_name',[['device1','device2'],['device3','device4']]]" --master [master file path]
+python [file path]/network_sketcher.py add device_location "['area_name',[['device_name1','device2_name'],['device_name3','device_name4']]]" --master [master file path]
  ```
 
 ex.<br>
@@ -139,7 +137,6 @@ New device layout (normalized):<br>
 * デバイスグリッドは自動的に中央揃え・正規化されます
 * _AIR_を使用して空のセルを明示的に指定できます
 * 新しいデバイスが他のエリアに既に存在する場合はエラーになります
-* 削除されるデバイスに関連する物理リンクも自動的に削除されます
 * デバイス配置の変更のみ(追加・削除なし)も可能です
 
 
@@ -191,8 +188,7 @@ python [file path]/network_sketcher.py add l1_link [from_device] [to_device] [fr
 
 [Tips]
 
-* ポート名にスペースが含まれる場合は、シングルクォート('port 0')で囲む必要があります
-* from_deviceとto_deviceの順序は自動的にアルファベット順にソートされます
+* ポート名にスペースが含まれるため、シングルクォート('port 0')で囲む必要があります
 
 
 ## add l1_link_bulk
@@ -354,7 +350,6 @@ python [file path]/network_sketcher.py add vport_l2_direct_binding [device name]
 
 既存のwaypointを基準として、新しいwaypointを指定した方向に追加します。Waypointはwaypoint専用エリア(_wp_で終わるエリア名)に追加されます。
 
-
  ```bash
 python [file path]/network_sketcher.py add waypoint [new_waypoint_name] [reference_waypoint] [direction] --master [master file path]
  ```
@@ -369,23 +364,23 @@ RIGHT : 基準waypointの右に追加<br>
 * ex.<br>
 
 +BEFORE+ <br>
-#python .\network_sketcher.py show waypoint --master "C:\work\[MASTER]test.xlsx"<br>
-['WP-1', 'WP-2']<br>
+#python .\network_sketcher.py show waypoint_locatoin --master "C:\work\[MASTER]test.xlsx"<br>
+['WAN-1_wp_', [['WAN-1']]]<br>
 
 
 +waypoint added+ <br>
-＃python .\network_sketcher.py add waypoint 'WP-3' 'WP-2' 'DOWN' --master "C:\work\[MASTER]test.xlsx"<br>
---- Waypoint added --- WP-3 relative to WP-2 with direction DOWN<br>
+＃python .\network_sketcher.py add waypoint 'WAN-2' 'WAN-1' 'RIGHT' --master "C:\work\[MASTER]test.xlsx"<br>
+--- Waypoint added --- WAN-2 relative to WAN-1 with direction RIGHT<br>
 
 
 +AFTER+ <br>
-#python .\network_sketcher.py show waypoint --master "C:\work\[MASTER]test.xlsx"<br>
-['WP-1', 'WP-2', 'WP-3']<br>
+#python .\network_sketcher.py show waypoint_locatoin --master "C:\work\[MASTER]test.xlsx"<br>
+['WAN-1_wp_', [['WAN-1', 'WAN-2']]]<br>
 
 
 [Tips]
 
 * Waypointは必ずwaypoint専用エリア(_wp_で終わるエリア名)内に配置されます
 * 基準デバイスがwaypoint専用エリアに存在しない場合はエラーになります
-* 隣接するフォルダが通常エリアの場合、UP/DOWNのみ使用可能です
-* 隣接するフォルダがすべてwaypointエリアまたは空の場合、LEFT/RIGHTのみ使用可能です
+* X軸に隣接するエリアに通常エリアが存在する場合、UP/DOWNのみ使用可能です
+* X軸に隣接するエリアがすべてwaypointエリアまたは空の場合、LEFT/RIGHTのみ使用可能です
