@@ -2,12 +2,18 @@
 
 ## 本手順でできること
 **CLIから以下のaddコマンドを実行できます**
+- add area_location
+- add device
+- add device_location
 - [add ip_address](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-ip_address)
+- add l1_link
+- add l1_link_bulk
 - [add l2_segment](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-l2_segment)
 - [add portchannel](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-portchannel)
 - [add virtual_port](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-virtual_port)
 - [add vport_l1if_direct_binding](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-vport_l1if_direct_binding)
 - [add vport_l2_direct_binding](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-vport_l2_direct_binding)
+- add waypoint
 
 ## 基本構文
  ```bash
@@ -15,6 +21,126 @@ python [file path]/network_sketcher.py [command] --master [master file path]
  ```
 * 以下のように[command] 、--master [master file path]　の場所は変更可能<br>
 python [file path]/network_sketcher.py -master [master file path] [command]<br>
+
+## add area_location
+
+エリア全体のレイアウト(配置マップ)を更新します。2次元配列でエリアの配置を指定することで、エリアの位置関係を一括で変更できます。新しいエリアも同時に追加可能です。
+
+
+ ```bash
+python [file path]/network_sketcher.py add area_location "[['area1','area2'],['area3','area4']]" --master [master file path]
+ ```
+* ex.<br>
+
++BEFORE+ <br>
+#python .\network_sketcher.py show area_location --master "C:\work\[MASTER]test.xlsx"<br>
+<code>[['DC1', 'DC2']]</code><br>
+
+
++area_location updated+ <br>
+<code>＃python .\network_sketcher.py add area_location　"[['DC1','DC2'],['DC3','DC4']]" --master "C:\work\[MASTER]test.xlsx"</code><br>
+--- Area layout updated ---<br>
+New areas added: ['DC3', 'DC4']<br>
+  Device added for DC3: DC3_device_<br>
+  Device added for DC4: DC4_device_<br>
+New area layout:<br>
+  ['DC1', 'DC2']<br>
+  ['DC3', 'DC4']<br>
+
+
++AFTER+ <br>
+#python .\network_sketcher.py show area_location --master "C:\work\[MASTER]test.xlsx"<br>
+<code>[['DC1', 'DC2'], ['DC3', 'DC4']]</code><br>
+
+
+[Tips]
+* すべての既存エリアは新しいレイアウトに含める必要があります
+* 新しいエリアには自動的にデフォルトデバイスが追加されます(通常エリア: [area_name]device、waypointエリア: [area_name]から_wp_を除いた名前)
+* Waypoint専用エリア(_wp_で終わるエリア名)を横に連続して配置することはできません
+* 隣接する2つの通常エリア間には自動的に空セルが挿入されます
+
+## add device
+
+既存のデバイスを基準として、新しいデバイスを指定した方向に追加します。デバイスは通常のエリア(非waypointエリア)に追加されます。
+
+
+ ```bash
+python [file path]/network_sketcher.py add device [new_device_name] [reference_device] [direction] --master [master file path]
+ ```
+
+[direction]の指定:
+
+
+UP : 基準デバイスの上に追加<br>
+DOWN : 基準デバイスの下に追加<br>
+LEFT : 基準デバイスの左に追加<br>
+RIGHT : 基準デバイスの右に追加<br>
+UP_WITH_GRID : 基準デバイスの上に行を追加して配置<br>
+DOWN_WITH_GRID : 基準デバイスの下に行を追加して配置<br>
+LEFT_WITH_GRID : 基準デバイスの左に列を追加して配置<br>
+RIGHT_WITH_GRID : 基準デバイスの右に列を追加して配置<br>
+
+* ex.<br>
+
++BEFORE+ <br>
+#python .\network_sketcher.py show device --master "C:\work\[MASTER]test.xlsx"<br>
+['SW-1', 'SW-2', 'SW-3']<br>
+
+
++device added+ <br>
+＃python .\network_sketcher.py add device 'SW-4' 'SW-2' 'RIGHT' --master "C:\work\[MASTER]test.xlsx"<br>
+--- Device added --- SW-4 relative to SW-2 with direction RIGHT<br>
+
+
++AFTER+ <br>
+#python .\network_sketcher.py show device --master "C:\work\[MASTER]test.xlsx"<br>
+['SW-1', 'SW-2', 'SW-4', 'SW-3']<br>
+
+
+[Tips]
+
+* 追加するデバイス名は既存のデバイス名と重複できません
+* waypointエリアに配置されているデバイスを基準にすることはできません
+* _WITH_GRIDオプションは、既存のグリッドに空きスペースがない場合に自動的に適用されます
+
+
+## add device_location
+
+特定のエリア内のデバイス配置を更新します。2次元配列でデバイスのグリッドレイアウトを指定することで、エリア内のデバイス位置を一括で変更できます。既存のデバイスはすべて置き換えられます。
+
+
+ ```bash
+python [file path]/network_sketcher.py add device_location "['area_name',[['device1','device2'],['device3','device4']]]" --master [master file path]
+ ```
+
+ex.<br>
+
++BEFORE+ <br>
+#python .\network_sketcher.py show device_location --master "C:\work\[MASTER]test.xlsx"<br>
+<code>['DC1', [['SW-1', 'SW-2']]]</code><br>
+
+
++device_location updated+ <br>
+<code>＃python .\network_sketcher.py add device_location "['DC1',[['SW-1','SW-2'],['SW-3','AIR']]]" --master "C:\work\[MASTER]test.xlsx"</code><br>
+--- Device location updated for area "DC1" ---<br>
+Added devices: ['SW-3']<br>
+New device layout (normalized):<br>
+  ['SW-1', 'SW-2']<br>
+  ['SW-3', 'AIR']<br>
+
+
++AFTER+ <br>
+#python .\network_sketcher.py show device_location --master "C:\work\[MASTER]test.xlsx"<br>
+<code>['DC1', [['SW-1', 'SW-2'], ['SW-3', 'AIR']]]</code><br>
+
+
+[Tips]
+
+* デバイスグリッドは自動的に中央揃え・正規化されます
+* _AIR_を使用して空のセルを明示的に指定できます
+* 新しいデバイスが他のエリアに既に存在する場合はエラーになります
+* 削除されるデバイスに関連する物理リンクも自動的に削除されます
+* デバイス配置の変更のみ(追加・削除なし)も可能です
 
 
 ## add ip_address
