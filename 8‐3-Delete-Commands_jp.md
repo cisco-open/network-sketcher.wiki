@@ -27,7 +27,7 @@ python [file path]/network_sketcher.py -master [master file path] [command]<br>
 python [file path]/network_sketcher.py delete area [area_name] --master [master file path]
  ```
 
-使用例:
+* ex.<br>
 
 +BEFORE+
 
@@ -45,7 +45,7 @@ All associated links and configurations have been removed.
 
 #python .\network_sketcher.py show area_location --master "C:\work\[MASTER]test.xlsx"<br>
 <code>[['DC1', 'DC2'], ['DC4']]</code>
-
+<br><br>
 [Tips]
 
 * エリア内のすべてのデバイスが削除されます
@@ -67,12 +67,47 @@ python [file path]/network_sketcher.py delete ip_address [device name] [layer3_p
 ['L3SW2', 'Vlan 100', '', '192.168.100.100/24']<br>
 
 **+IP Address deleted+ <br>**
-＃python .\network_sketcher.py delete ip_address 'L3SW2' 'Vlan 100' '192.168.100.100/24' --master "C:\work\\[MASTER]test.xlsx"<br>
+#python .\network_sketcher.py delete ip_address 'L3SW2' 'Vlan 100' '192.168.100.100/24' --master "C:\work\\[MASTER]test.xlsx"<br>
 --- IP Address deleted ---  L3SW2,Vlan 100,192.168.100.100/24<br>
 
 **+AFTER+ <br>**
 #python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['L3SW2', 'Vlan 100', '', '']<br>
+
+
+## delete l1_link
+
+デバイス間のレイヤ1物理接続を削除します。１回に１つの物理リンクが削除できます。
+
+ ```bash
+python [file path]/network_sketcher.py delete l1_link [from_device] [from_portname] --master [master file path]
+ ```
+
+* ex.<br>
+
++BEFORE+
+
+
+#python .\network_sketcher.py show l1_link --master "C:\work\[MASTER]test.xlsx"<br>
+<code>[['SW-1', 'GigabitEthernet 0/0'], ['SW-3', 'GigabitEthernet 0/1']]</code>
+<code>[['SW-1', 'GigabitEthernet 0/1'], ['SW-2', 'GigabitEthernet 0/0']]</code>
+
++l1_link deleted+
+
+#python .\network_sketcher.py delete l1_link 'SW-1' 'GigabitEthernet 0/1' --master "C:\work\[MASTER]test.xlsx"<br>
+--- Layer 1 link deleted --- SW-1 GigabitEthernet 0/1 <-> SW-2 GigabitEthernet 0/0
+
++AFTER+
+
+
+#python .\network_sketcher.py show l1_link --master "C:\work\[MASTER]test.xlsx"<br>
+<code>[['SW-1', 'GigabitEthernet 0/0'], ['SW-3', 'GigabitEthernet 0/1']]</code>
+<br><br>
+[Tips]
+
+* fromデバイスとfromポート名のみを指定します(toデバイス/toポートは自動的に特定されます)
+* ポート名にスペースが含まれるため、シングルクォート('port 0')で囲む必要があります
+
 
 ## delete l2_segment
 インタフェースに設定されたVLAN等のレイヤ２セグメントを削除します。１回に１つのレイヤ２セグメントが削除できます。
@@ -193,3 +228,44 @@ python [file path]/network_sketcher.py delete vport_l2_direct_binding [device na
 **+AFTER+ <br>**
 #python .\network_sketcher.py show l2_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['Catalyst 3560', 'GigabitEthernet 0/0', 'GigabitEthernet 0/0.100', '', '']<br>
+
+
+## delete waypoint
+
+Waypoint専用エリアからwaypointを削除します。削除されるwaypointに接続されているすべてのレイヤ1リンクも同時に削除されます。
+
+ ```bash
+python [file path]/network_sketcher.py delete waypoint [waypoint_name] --master [master file path]
+ ```
+
+* ex.<br>
+
++BEFORE+
+
+#python .\network_sketcher.py show waypoint_location --master "C:\work\[MASTER]test.xlsx"<br>
+<code>['WAN-1_wp_', [['WAN-1', 'WAN-2', 'WAN-3']]]</code>
+
+#python .\network_sketcher.py show l1_link --master "C:\work\[MASTER]test.xlsx"<br>
+<code>[['SW-1', 'GigabitEthernet 0/0'], ['WAN-2', 'port 0']]</code>
+<code>[['WAN-2', 'port 1'], ['SW-2', 'GigabitEthernet 0/0']]</code>
+
++waypoint deleted+
+
+#python .\network_sketcher.py delete waypoint 'WAN-2' --master "C:\work\[MASTER]test.xlsx"<br>
+--- Waypoint deleted --- WAN-2<br>
+Associated links removed: 2<br>
+
++AFTER+
+
+#python .\network_sketcher.py show waypoint_location --master "C:\work\[MASTER]test.xlsx"<br>
+<code>['WAN-1_wp_', [['WAN-1', 'WAN-3']]]</code>
+
+#python .\network_sketcher.py show l1_link --master "C:\work\[MASTER]test.xlsx"<br>
+(WAN-2に接続されていたリンクは削除されています)
+
+[Tips]
+
+* Waypointはwaypoint専用エリア(_wp_で終わるエリア名)内に配置されている必要があります
+* 削除されるwaypointに接続されているすべてのレイヤ1リンクも削除されます
+* 通常のデバイス(非waypoint)は削除できません(代わりにデバイス削除コマンドを使用してください)
+* Waypointエリア内のデバイス配置は自動的に更新されます
