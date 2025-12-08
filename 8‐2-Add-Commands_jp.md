@@ -365,7 +365,7 @@ RIGHT : 基準waypointの右に追加<br>
 
 +BEFORE+ <br>
 #python .\network_sketcher.py show waypoint_locatoin --master "C:\work\[MASTER]test.xlsx"<br>
-['WAN-1_wp_', [['WAN-1']]]<br>
+<code>['WAN-1_wp_', [['WAN-1']]]</code><br>
 
 
 +waypoint added+ <br>
@@ -375,7 +375,7 @@ RIGHT : 基準waypointの右に追加<br>
 
 +AFTER+ <br>
 #python .\network_sketcher.py show waypoint_locatoin --master "C:\work\[MASTER]test.xlsx"<br>
-['WAN-1_wp_', [['WAN-1', 'WAN-2']]]<br>
+<code>['WAN-1_wp_', [['WAN-1', 'WAN-2']]]</code><br>
 
 
 [Tips]
