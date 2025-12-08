@@ -337,3 +337,43 @@ python [file path]/network_sketcher.py add vport_l2_direct_binding [device name]
 **+AFTER+ <br>**
 #python .\network_sketcher.py show l2_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['Catalyst 3560', 'GigabitEthernet 0/0', 'GigabitEthernet 0/0.100', '', 'vlan100']<br>
+
+
+## add waypoint
+
+Adds a new waypoint in the specified direction relative to an existing waypoint. Waypoints are added to the dedicated waypoint area (area names ending with _wp_).
+
+```bash
+python [file path]/network_sketcher.py add waypoint [new_waypoint_name] [reference_waypoint] [direction] --master [master file path]
+ ```
+
+[direction] specifications:
+
+UP : Add above the reference waypoint<br>
+DOWN : Add below the reference waypoint<br>
+LEFT : Add to the left of the reference waypoint<br>
+RIGHT : Add to the right of the reference waypoint<br>
+
+* ex.<br>
+
++BEFORE+ <br>
+#python .\network_sketcher.py show waypoint_location --master “C:\work\[MASTER]test.xlsx”<br>
+<code>[‘WAN-1_wp_’, [[‘WAN-1’]]]</code><br>
+
+
++waypoint added+ <br>
+#python .\network_sketcher.py add waypoint ‘WAN-2’ 'WAN-1' ‘RIGHT’ --master “C:\work\[MASTER]test.xlsx”<br>
+--- Waypoint added --- WAN-2 relative to WAN-1 with direction RIGHT<br>
+
+
++AFTER+ <br>
+#python .\network_sketcher.py show waypoint_location --master “C:\work\[MASTER]test.xlsx”<br>
+<code>[‘WAN-1_wp_’, [[‘WAN-1’, ‘WAN-2’]]]</code><br>
+
+
+[Tips]
+
+* Waypoints are always placed within dedicated waypoint areas (area names ending with _wp_)
+* An error occurs if the reference device is not present in a dedicated waypoint area
+* If a regular area exists adjacent to the X-axis, only UP/DOWN can be used
+* If all areas adjacent to the X-axis are waypoint areas or empty, only LEFT/RIGHT can be used
