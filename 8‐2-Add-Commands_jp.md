@@ -83,17 +83,17 @@ RIGHT_WITH_GRID : 基準デバイスの右に列を追加して配置<br>
 
 +BEFORE+ <br>
 #python .\network_sketcher.py show device_locatoin --master "C:\work\[MASTER]test.xlsx"<br>
-<code>['_tmp_', [['sw2', 'sw3']]]</code><br>
+<code>['_tmp_', [['sw1', 'sw2']]]</code><br>
 
 
 +device added+ <br>
-＃python .\network_sketcher.py add device 'SW-4' 'SW-2' 'RIGHT' --master "C:\work\[MASTER]test.xlsx"<br>
---- Device added --- SW-4 relative to SW-2 with direction RIGHT<br>
+＃python .\network_sketcher.py add device 'sw4' 'sw1' RIGHT --master "C:\work\[MASTER]test.xlsx"<br>
+--- Device added --- sw4 relative to sw1 with direction RIGHT<br>
 
 
 +AFTER+ <br>
 #python .\network_sketcher.py show device --master "C:\work\[MASTER]test.xlsx"<br>
-['SW-2', 'SW-4', 'SW-3']<br>
+<code>['_tmp_', [['sw1', 'sw4', 'sw2']]]</code><br>
 
 
 [Tips]
