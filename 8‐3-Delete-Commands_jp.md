@@ -2,13 +2,15 @@
 
 ## 本手順でできること
 **CLIから以下のdeleteコマンドを実行できます**
+- [delete area](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands_jp#delete-area) *Added in Ver 2.6.1
 - [delete ip_address](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands_jp#delete-ip_address)
+- [delete l1_link](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands_jp#delete-l1_link) *Added in Ver 2.6.1
 - [delete l2_segment](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands_jp#delete-l2_segment)
 - [delete portchannel](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands_jp#delete-portchannel)
 - [delete virtual_port](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands_jp#delete-virtual_port)
 - [delete vport_l1if_direct_binding](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands_jp#delete-vport_l1if_direct_binding)
 - [delete vport_l2_direct_binding](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands_jp#delete-vport_l2_direct_binding)
-
+- [delete waypoint](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands_jp#delete-waypoint) *Added in Ver 2.6.1
 
 ## 基本構文
  ```bash
@@ -16,6 +18,40 @@ python [file path]/network_sketcher.py [command] --master [master file path]
  ```
 * 以下のように[command] 、--master [master file path]　の場所は変更可能<br>
 python [file path]/network_sketcher.py -master [master file path] [command]<br>
+
+## delete area
+
+エリア全体を削除します。エリア内のすべてのデバイスとそれらのインターフェース設定、接続も同時に削除されます。
+
+ ```bash
+python [file path]/network_sketcher.py delete area [area_name] --master [master file path]
+ ```
+
+使用例:
+
++BEFORE+
+
+#python .\network_sketcher.py show area_location --master "C:\work\[MASTER]test.xlsx"<br>
+<code>[['DC1', 'DC2'], ['DC3', 'DC4']]</code>
+
++area deleted+
+
+#python .\network_sketcher.py delete area 'DC3' --master "C:\work\[MASTER]test.xlsx"<br>
+--- Area deleted --- DC3<br>
+Devices removed: ['DC3_device_', 'SW-3']<br>
+All associated links and configurations have been removed.
+
++AFTER+
+
+#python .\network_sketcher.py show area_location --master "C:\work\[MASTER]test.xlsx"<br>
+<code>[['DC1', 'DC2'], ['DC4']]</code>
+
+[Tips]
+
+* エリア内のすべてのデバイスが削除されます
+* 削除されるデバイスに接続されているすべてのレイヤ1リンクも削除されます
+* エリアレイアウトは自動的に更新されます
+* Waypoint専用エリア(_wp_で終わるエリア名)も削除可能です
 
 
 ## delete ip_address
