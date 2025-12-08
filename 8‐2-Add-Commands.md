@@ -1,12 +1,18 @@
 **Since this process will directly edit the master file, please be sure to back up the master file before proceeding.**<br>
 ## What you can do with these steps
 **You can execute the following "add" command from the CLI.**
+- [add area_location](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands#add-area_location)  *Added in Ver 2.6.1
+- [add device](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands#add-device)  *Added in Ver 2.6.1
+- [add device_location](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands#add-device_location)  *Added in Ver 2.6.1
 - [add ip_address](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands#add-ip_address)
+- [add l1_link](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands#add-l1_link)  *Added in Ver 2.6.1
+- [add l1_link_bulk](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands#add-l1_link_bulk)  *Added in Ver 2.6.1
 - [add l2_segment](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands#add-l2_segment)
 - [add portchannel](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands#add-portchannel)
 - [add virtual_port](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands#add-virtual_port)
 - [add vport_l1if_direct_binding](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands#add-vport_l1if_direct_binding)
 - [add vport_l2_direct_binding](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands#add-vport_l2_direct_binding)
+- [add waypoint](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands#add-waypoint)  *Added in Ver 2.6.1
 
 ## Basic syntax:
  ```bash
@@ -15,6 +21,120 @@ python [file path]/network_sketcher.py [command] --master [master file path]
 * The part marked as [command] 、--master [master file path] below can be modified.<br>
 python [file path]/network_sketcher.py -master [master file path] [command]<br>
 
+## add area_location
+
+Updates the overall area layout (placement map). By specifying area placement using a two-dimensional array, you can change the relative positions of areas in bulk. New areas can also be added simultaneously.
+
+
+ ```bash
+python [file path]/network_sketcher.py add area_location “[[‘area_name1’,'area_name2'],[‘area_name3’,'area_name4']]” --master [master file path]
+ ```
+* ex.<br>
+
++BEFORE+ <br>
+#python .\network_sketcher.py show area_location --master “C:\work\[MASTER]test.xlsx”<br>
+<code>[[‘DC1’, ‘DC2’]]</code><br>
+
+
++area_location updated+ <br>
+<code>#python .\network_sketcher.py add area_location “`[‘DC1’,'DC2'],[‘DC3’,'DC4']]'` --master ”C:\work\[MASTER]test.xlsx"</code><br>
+--- Area layout updated ---<br>
+New areas added: [‘DC3’, ‘DC4’]<br>
+  Device added for DC3: DC3_device_<br>
+  Device added for DC4: DC4_device_<br>
+New area layout:<br>
+  [‘DC1’, ‘DC2’]<br>
+  [‘DC3’, ‘DC4’]<br>
+
+
++AFTER+ <br>
+#python .\network_sketcher.py show area_location --master “C:\work\[MASTER]test.xlsx”<br>
+<code>[[‘DC1’, ‘DC2’], [‘DC3’, ‘DC4’]]</code><br>
+
+
+[Tips]
+* All existing areas must be included in the new layout
+* New areas automatically have default devices added (Standard areas: [area_name]\_device_, Waypoint areas: [area_name] minus _wp_)
+* Waypoint-only areas (area names ending with _wp_) cannot be placed side-by-side
+
+## add device
+
+Adds a new device in the specified direction relative to an existing device. The device is added to a normal area (non-waypoint area).
+
+```bash
+python [file path]/network_sketcher.py add device [new_device_name] [reference_device] [direction] --master [master file path]
+```
+
+[direction] options:
+
+
+UP : Add above the reference device<br>
+DOWN : Add below the reference device<br>
+LEFT : Add to the left of the reference device<br>
+RIGHT : Add to the right of the reference device<br>
+UP_WITH_GRID : Add a row above the reference device<br>
+DOWN_WITH_GRID : Place by adding rows below the reference device<br>
+LEFT_WITH_GRID : Place by adding columns to the left of the reference device<br>
+RIGHT_WITH_GRID : Place by adding columns to the right of the reference device<br>
+
+* ex.<br>
+
++BEFORE+ <br>
+#python .\network_sketcher.py show device_location --master “C:\work\[MASTER]test.xlsx”<br>
+<code>[‘_tmp_’, [[‘sw1’, ‘sw2’]]]</code><br>
+
+
++device added+ <br>
+#python .\network_sketcher.py add device ‘sw4’ 'sw1' RIGHT --master “C:\work\[MASTER]test.xlsx”<br>
+--- Device added --- sw4 relative to sw1 with direction RIGHT<br>
+
+
++AFTER+ <br>
+#python .\network_sketcher.py show device --master “C:\work\[MASTER]test.xlsx”<br>
+<code>[‘_tmp_’, [[‘sw1’, ‘sw4’, ‘sw2’]]]</code><br>
+
+
+[Tips]
+
+* Device names added cannot duplicate existing device names
+* Devices placed within a waypoint area cannot be used as reference points
+
+## add device_location
+
+Updates device placement within a specific area. You can change device positions within the area in bulk by specifying the grid layout of devices using a two-dimensional array. All existing devices will be replaced.
+
+
+ ```bash
+python [file path]/network_sketcher.py add device_location “[‘area_name’,[[‘device_name1’,'device2_name'],[‘device_name3’,'device_name4']]]” --master [master file path]
+ ```
+
+ex.<br>
+
++BEFORE+ <br>
+#python .\network_sketcher.py show device_location --master “C:\work\[MASTER]test.xlsx”<br>
+<code>[‘DC1’, [[‘SW-1’, ‘SW-2’]]]</code><br>
+
+
++device_location updated+ <br>
+<code>#python .\network_sketcher.py add device_location “[‘DC1’,[[‘SW-1’,'SW-2'],[‘SW-3’,'AIR']]]” --master “C:\work\[MASTER]test.xlsx”</code><br>
+--- Device location updated for area “DC1” ---<br>
+Added devices: [‘SW-3’]<br>
+New device layout (normalized):<br>
+  [‘SW-1’, ‘SW-2’]<br>
+  [‘SW-3’, ‘AIR’]<br>
+
+
++AFTER+ <br>
+#python .\network_sketcher.py show device_location --master “C:\work\[MASTER]test.xlsx”<br>
+<code>[‘DC1’, [[‘SW-1’, ‘SW-2’], [‘SW-3’, ‘AIR’]]]</code><br>
+
+
+[Tips]
+
+* Device grid is automatically centered and normalized
+* Use \_AIR\_ to explicitly specify empty cells
+* An error occurs if a new device already exists in another area
+* Only device placement changes (no additions or deletions) are also possible
 
 ## add ip_address
 This process allows you to create an IP address for a Layer 3 interface. You can create one IP address at a time; by repeating the process, you can add multiple IP addresses.
