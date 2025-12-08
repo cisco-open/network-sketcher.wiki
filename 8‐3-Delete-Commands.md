@@ -2,12 +2,15 @@
 
 ## What you can do with these steps
 **You can execute the following "add" command from the CLI.**
+- [delete area](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands#delete-area) *Added in Ver 2.6.1
 - [delete ip_address](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands#delete-ip_address)
+- [delete l1_link](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands#delete-l1_link) *Added in Ver 2.6.1
 - [delete l2_segment](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands#delete-l2_segment)
 - [delete portchannel](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands#delete-portchannel)
 - [delete virtual_port](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands#delete-virtual_port)
 - [delete vport_l1if_direct_binding](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands#delete-vport_l1if_direct_binding)
 - [delete vport_l2_direct_binding](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands#delete-vport_l2_direct_binding)
+- [delete waypoint](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands#delete-waypoint) *Added in Ver 2.6.1
 
 ## Basic syntax:
  ```bash
@@ -16,6 +19,39 @@ python [file path]/network_sketcher.py [command] --master [master file path]
 * The part marked as [command] 、--master [master file path] below can be modified.<br>
 python [file path]/network_sketcher.py -master [master file path] [command]<br>
 
+## delete area
+
+Deletes the entire area. All devices within the area, along with their interface settings and connections, will also be deleted.
+
+```bash
+python [file path]/network_sketcher.py delete area [area_name] --master [master file path]
+```
+
+* ex.<br>
+
++BEFORE+
+
+#python .\network_sketcher.py show area_location --master “C:\work\[MASTER]test.xlsx”<br>
+<code>[[‘DC1’, ‘DC2’], [‘DC3’, ‘DC4’]]</code>
+
++area deleted+
+
+#python .\network_sketcher.py delete area ‘DC3’ --master “C:\work\[MASTER]test.xlsx”<br>
+--- Area deleted --- DC3<br>
+Devices removed: [‘DC3_device_’, ‘SW-3’]<br>
+All associated links and configurations have been removed.
+
++AFTER+
+
+#python .\network_sketcher.py show area_location --master “C:\work\[MASTER]test.xlsx”<br>
+<code>[[‘DC1’, ‘DC2’], [‘DC4’]]</code>
+<br><br>
+[Tips]
+
+* All devices within the area will be deleted
+* All Layer 1 links connected to the deleted devices will also be removed
+* The area layout will be automatically updated
+* Waypoint-specific areas (area names ending with _wp_) can also be deleted
 
 ## delete ip_address
 This function deletes the IP address of a Layer 3 interface. You can delete one IP address at a time.
@@ -36,6 +72,42 @@ python [file path]/network_sketcher.py delete ip_address [device name] [layer3_p
 **+AFTER+ <br>**
 #python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['L3SW2', 'Vlan 100', '', '']<br>
+
+
+## delete l1_link
+
+Deletes the Layer 1 physical connection between devices. Only one physical link can be deleted at a time.
+
+```bash
+python [file path]/network_sketcher.py delete l1_link [from_device] [from_portname] --master [master file path]
+```
+
+* ex.<br>
+
++BEFORE+
+
+
+#python .\network_sketcher.py show l1_link --master “C:\work\[MASTER]test.xlsx”<br>
+<code>[[‘SW-1’, ‘GigabitEthernet 0/0’], [‘SW-3’, ‘GigabitEthernet 0/1’]]</code>
+<code>[[‘SW-1’, ‘GigabitEthernet 0/1’], [‘SW-2’, ‘GigabitEthernet 0/0’]]</code>
+
++l1_link deleted+
+
+#python .\network_sketcher.py delete l1_link ‘SW-1’ 'GigabitEthernet 0/1' --master “C:\work\[MASTER]test.xlsx”<br>
+--- Layer 1 link deleted --- SW-1 GigabitEthernet 0/1 <-> SW-2 GigabitEthernet 0/0
+
++AFTER+
+
+
+#python .\network_sketcher.py show l1_link --master “C:\work\[MASTER]test.xlsx”<br>
+<code>[[‘SW-1’, ‘GigabitEthernet 0/0’], [‘SW-3’, ‘GigabitEthernet 0/1’]]</code>
+<br><br>
+[Tips]
+
+* Specify only the from device and from port name (to device/to port are automatically determined)
+* Since the port name contains spaces, it must be enclosed in single quotes (‘port 0’)
+
+
 
 ## delete l2_segment
 This function deletes the Layer 2 segment (such as VLAN) configured on the interface. You can delete one Layer 2 segment at a time.
@@ -158,3 +230,45 @@ python [file path]/network_sketcher.py delete vport_l2_direct_binding [device na
 **+AFTER+ <br>**
 #python .\network_sketcher.py show l2_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['Catalyst 3560', 'GigabitEthernet 0/0', 'GigabitEthernet 0/0.100', '', '']<br>
+
+
+
+## delete waypoint
+
+Deletes a waypoint from the dedicated waypoint area. All Layer 1 links connected to the deleted waypoint will also be deleted simultaneously.
+
+```bash
+python [file path]/network_sketcher.py delete waypoint [waypoint_name] --master [master file path]
+```
+
+* ex.<br>
+
++BEFORE+
+
+#python .\network_sketcher.py show waypoint_location --master “C:\work\[MASTER]test.xlsx”<br>
+<code>[‘WAN-1_wp_’, [[‘WAN-1’, ‘WAN-2’, ‘WAN-3’]]]</code>
+
+#python .\network_sketcher.py show l1_link --master “C:\work\[MASTER]test.xlsx”<br>
+<code>[[‘SW-1’, ‘GigabitEthernet 0/0’], [‘WAN-2’, ‘port 0’]]</code>
+<code>[[‘WAN-2’, ‘port 1’], [‘SW-2’, ‘GigabitEthernet 0/0’]]</code>
+
++Waypoint deleted+
+
+#python .\network_sketcher.py delete waypoint ‘WAN-2’ --master “C:\work\[MASTER]test.xlsx”<br>
+--- Waypoint deleted --- WAN-2<br>
+Associated links removed: 2<br>
+
++AFTER+
+
+#python .\network_sketcher.py show waypoint_location --master “C:\work\[MASTER]test.xlsx”<br>
+<code>[‘WAN-1_wp_’, [[‘WAN-1’, ‘WAN-3’]]]</code>
+
+#python .\network_sketcher.py show l1_link --master “C:\work\[MASTER]test.xlsx”<br>
+(Links connected to WAN-2 have been deleted)
+
+[Tips]
+
+* Waypoints must be placed within dedicated waypoint areas (area names ending with _wp_)
+* All Layer 1 links connected to a deleted waypoint will also be deleted
+* Regular devices (non-waypoints) cannot be deleted (use the device delete command instead)
+* Device placement within waypoint areas is automatically updated
