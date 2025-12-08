@@ -2,9 +2,9 @@
 
 ## 本手順でできること
 **CLIから以下のaddコマンドを実行できます**
-- [add area_location](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-area_location)
-- [add device](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-device)
-- [add device_location](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-device_location)
+- [add area_location](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-area_location) *Added in Ver 2.6.1
+- [add device](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-device) *Added in Ver 2.6.1
+- [add device_location](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-device_location) *Added in Ver 2.6.1
 - [add ip_address](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-ip_address)
 - add l1_link
 - add l1_link_bulk
@@ -162,6 +162,75 @@ python [file path]/network_sketcher.py add ip_address [device name] [layer3_port
 **+AFTER+ <br>**
 #python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['L3SW2', 'Vlan 100', '', '192.168.100.100/24']<br>
+
+## add l1_link
+
+デバイス間にレイヤ1物理接続を作成します。１回に１つの物理リンクが作成できます。繰り返すことで複数のリンクの追加が可能です。
+
+ ```bash
+python [file path]/network_sketcher.py add l1_link [from_device] [to_device] [from_portname] [to_portname] --master [master file path]
+ ```
+
+* ex.<br>
+
++BEFORE+ <br>
+#python .\network_sketcher.py show l1_link --master "C:\work\[MASTER]test.xlsx"<br>
+<code>[['SW-1', 'GigabitEthernet 0/0'], ['SW-3', 'GigabitEthernet 0/1']]</code><br>
+
+
++l1_link added+ <br>
+＃python .\network_sketcher.py add l1_link 'SW-1' 'SW-2' 'GigabitEthernet 0/1' 'GigabitEthernet 0/0' --master "C:\work\[MASTER]test.xlsx"<br>
+--- Added Layer 1 link --- SW-1 SW-2 GigabitEthernet 0/1 GigabitEthernet 0/0<br>
+
+
++AFTER+ <br>
+#python .\network_sketcher.py show l1_link --master "C:\work\[MASTER]test.xlsx"<br>
+<code>[['SW-1', 'GigabitEthernet 0/0'], ['SW-3', 'GigabitEthernet 0/1']]</code><br>
+<code>[['SW-1', 'GigabitEthernet 0/1'], ['SW-2', 'GigabitEthernet 0/0']]</code><br>
+
+
+[Tips]
+
+* ポート名にスペースが含まれる場合は、シングルクォート('port 0')で囲む必要があります
+* from_deviceとto_deviceの順序は自動的にアルファベット順にソートされます
+
+
+## add l1_link_bulk
+
+複数のレイヤ1物理接続を一括で作成します。配列形式で複数のリンク定義を指定することで、効率的に複数のリンクを追加できます。
+
+ ```bash
+python [file path]/network_sketcher.py add l1_link_bulk "[['from_device1','to_device1','from_port1','to_port1'],['from_device2','to_device2','from_port2','to_port2']]" --master [master file path]
+ ```
+
+* ex.<br>
+
++BEFORE+ <br>
+#python .\network_sketcher.py show l1_link --master "C:\work\[MASTER]test.xlsx"<br>
+<code>[['SW-1', 'GigabitEthernet 0/0'], ['SW-3', 'GigabitEthernet 0/1']]</code><br>
+
+
++l1_link_bulk added+ <br>
+<code>＃python .\network_sketcher.py add l1_link_bulk "[['SW-1','SW-2','GigabitEthernet 0/1','GigabitEthernet 0/0'],['SW-2','SW-3','GigabitEthernet 0/1','GigabitEthernet 0/2']]" --master "C:\work\[MASTER]test.xlsx"</code><br>
+--- Added 2 Layer 1 link(s) in bulk ---<br>
+  SW-1(GigabitEthernet 0/1) ↔ SW-2(GigabitEthernet 0/0)<br>
+  SW-2(GigabitEthernet 0/1) ↔ SW-3(GigabitEthernet 0/2)<br>
+Affected devices: ['SW-1', 'SW-2', 'SW-3']<br>
+
+
++AFTER+ <br>
+#python .\network_sketcher.py show l1_link --master "C:\work\[MASTER]test.xlsx"<br>
+<code>[['SW-1', 'GigabitEthernet 0/0'], ['SW-3', 'GigabitEthernet 0/1']]</code><br>
+<code>[['SW-1', 'GigabitEthernet 0/1'], ['SW-2', 'GigabitEthernet 0/0']]</code><br>
+<code>[['SW-2', 'GigabitEthernet 0/1'], ['SW-3', 'GigabitEthernet 0/2']]</code><br>
+
+
+[Tips]
+
+* すべての要素(デバイス名、ポート名)はシングルクォートまたはダブルクォートで囲む必要があります
+* バッチ内で同じポートを複数回使用するとエラーになります
+* 既存のリンクで使用されているポートは使用できません
+
 
 ## add l2_segment
 インタフェースにVLAN等のレイヤ２セグメントを作成します。１回に１つのレイヤ２セグメントが作成できます。複数のレイヤ２セグメントの作成が可能です。
