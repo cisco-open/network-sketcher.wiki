@@ -78,7 +78,7 @@
 
 [8-4. rename コマンド](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%904.-Rename-Commands_jp) 
 
-[8-5. export コマンド](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%905.-Export-Commands_jp) *Ver. 2.6.0
+[8-5. export コマンド](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%905.-Export-Commands_jp) *Ver. 2.6.1
 
 ## 9. 通信フロー管理
 [9-1. Flowファイルのエクスポート](https://github.com/cisco-open/network-sketcher/wiki/9%E2%80%901.Exporting-Flow-files_jp)
