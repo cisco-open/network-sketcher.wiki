@@ -348,3 +348,44 @@ python [file path]/network_sketcher.py add vport_l2_direct_binding [device name]
 **+AFTER+ <br>**
 #python .\network_sketcher.py show l2_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['Catalyst 3560', 'GigabitEthernet 0/0', 'GigabitEthernet 0/0.100', '', 'vlan100']<br>
+
+
+## add waypoint
+
+既存のwaypointを基準として、新しいwaypointを指定した方向に追加します。Waypointはwaypoint専用エリア(_wp_で終わるエリア名)に追加されます。
+
+
+ ```bash
+python [file path]/network_sketcher.py add waypoint [new_waypoint_name] [reference_waypoint] [direction] --master [master file path]
+ ```
+
+[direction]の指定:
+
+UP : 基準waypointの上に追加<br>
+DOWN : 基準waypointの下に追加<br>
+LEFT : 基準waypointの左に追加<br>
+RIGHT : 基準waypointの右に追加<br>
+
+* ex.<br>
+
++BEFORE+ <br>
+#python .\network_sketcher.py show waypoint --master "C:\work\[MASTER]test.xlsx"<br>
+['WP-1', 'WP-2']<br>
+
+
++waypoint added+ <br>
+＃python .\network_sketcher.py add waypoint 'WP-3' 'WP-2' 'DOWN' --master "C:\work\[MASTER]test.xlsx"<br>
+--- Waypoint added --- WP-3 relative to WP-2 with direction DOWN<br>
+
+
++AFTER+ <br>
+#python .\network_sketcher.py show waypoint --master "C:\work\[MASTER]test.xlsx"<br>
+['WP-1', 'WP-2', 'WP-3']<br>
+
+
+[Tips]
+
+* Waypointは必ずwaypoint専用エリア(_wp_で終わるエリア名)内に配置されます
+* 基準デバイスがwaypoint専用エリアに存在しない場合はエラーになります
+* 隣接するフォルダが通常エリアの場合、UP/DOWNのみ使用可能です
+* 隣接するフォルダがすべてwaypointエリアまたは空の場合、LEFT/RIGHTのみ使用可能です
