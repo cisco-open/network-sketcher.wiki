@@ -3,7 +3,7 @@
 ## 本手順でできること
 **CLIから以下のaddコマンドを実行できます**
 - [add area_location](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-area_location)
-- add device
+- [add device](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-device)
 - add device_location
 - [add ip_address](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-ip_address)
 - add l1_link
