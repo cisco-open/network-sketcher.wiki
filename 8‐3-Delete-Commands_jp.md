@@ -4,6 +4,7 @@
 **CLIから以下のdeleteコマンドを実行できます**
 - [delete area](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands_jp#delete-area) *Added in Ver 2.6.1
 - [delete ip_address](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands_jp#delete-ip_address)
+- [delete device](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands_jp#delete-device) *Added in Ver 2.6.1
 - [delete l1_link](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands_jp#delete-l1_link) *Added in Ver 2.6.1
 - [delete l2_segment](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands_jp#delete-l2_segment)
 - [delete portchannel](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands_jp#delete-portchannel)
