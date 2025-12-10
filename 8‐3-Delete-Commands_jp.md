@@ -75,6 +75,48 @@ python [file path]/network_sketcher.py delete ip_address [device name] [layer3_p
 ['L3SW2', 'Vlan 100', '', '']<br>
 
 
+## delete device
+
+指定したデバイスを削除します。削除されるデバイスに接続されているすべてのレイヤ1リンクも同時に削除されます。
+
+ ```bash
+python [file path]/network_sketcher.py delete device [device_name] --master [master file path]
+ ```
+
+ex.<br>
+
++BEFORE+
+
+#python .\network_sketcher.py show device --master "C:\work[MASTER]test.xlsx"<br>
+<code>['DC1_device_', 'L3SW1', 'L3SW2', 'SW-1', 'SW-2', 'SW-3']</code>
+
+#python .\network_sketcher.py show l1_link --master "C:\work[MASTER]test.xlsx"<br>
+<code>[['SW-1', 'GigabitEthernet 0/0'], ['SW-3', 'GigabitEthernet 0/1']]</code>
+<code>[['SW-1', 'GigabitEthernet 0/1'], ['SW-2', 'GigabitEthernet 0/0']]</code>
+<code>[['SW-2', 'GigabitEthernet 0/1'], ['L3SW1', 'GigabitEthernet 0/0']]</code>
+
++device deleted+
+
+#python .\network_sketcher.py delete device 'SW-2' --master "C:\work[MASTER]test.xlsx"<br>
+--- Device deleted --- SW-2
+
+
++AFTER+
+
+#python .\network_sketcher.py show device --master "C:\work[MASTER]test.xlsx"<br>
+<code>['DC1_device_', 'L3SW1', 'L3SW2', 'SW-1', 'SW-3']</code>
+
+
+#python .\network_sketcher.py show l1_link --master "C:\work[MASTER]test.xlsx"<br>
+<code>[['SW-1', 'GigabitEthernet 0/0'], ['SW-3', 'GigabitEthernet 0/1']]</code>
+<br><br>
+
+[Tips]
+
+* 削除されるデバイスに接続されているすべてのレイヤ1リンクも削除されます
+* エリア内の最後のデバイスの場合は削除できません（delete areaコマンドを使用してください）
+* ウェイポイント（_wp_で終わるエリアのデバイス）の場合は、delete waypointコマンドを使用してください
+
 ## delete l1_link
 
 デバイス間のレイヤ1物理接続を削除します。１回に１つの物理リンクが削除できます。
