@@ -4,6 +4,7 @@
 **You can execute the following "add" command from the CLI.**
 - [delete area](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands#delete-area) *Added in Ver 2.6.1
 - [delete ip_address](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands#delete-ip_address)
+- [delete device](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands#delete-device) *Added in Ver 2.6.1
 - [delete l1_link](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands#delete-l1_link) *Added in Ver 2.6.1
 - [delete l2_segment](https://github.com/cisco-open/network-sketcher/wiki/8‐3-Delete-Commands#delete-l2_segment)
 - [delete portchannel](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands#delete-portchannel)
@@ -72,6 +73,49 @@ python [file path]/network_sketcher.py delete ip_address [device name] [layer3_p
 **+AFTER+ <br>**
 #python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['L3SW2', 'Vlan 100', '', '']<br>
+
+## delete device
+
+This command deletes the specified device, along with all Layer 1 links connected to the deleted device.
+
+ ```bash
+python [file path]/network_sketcher.py delete device [device_name] --master [master file path]
+ ```
+
+ex.<br>
+
++BEFORE+
+
+#python .\network_sketcher.py show device --master "C:\work[MASTER]test.xlsx"<br>
+<code>['DC1_device_', 'L3SW1', 'L3SW2', 'SW-1', 'SW-2', 'SW-3']</code>
+
+#python .\network_sketcher.py show l1_link --master "C:\work[MASTER]test.xlsx"<br>
+<code>[['SW-1', 'GigabitEthernet 0/0'], ['SW-3', 'GigabitEthernet 0/1']]</code>
+<code>[['SW-1', 'GigabitEthernet 0/1'], ['SW-2', 'GigabitEthernet 0/0']]</code>
+<code>[['SW-2', 'GigabitEthernet 0/1'], ['L3SW1', 'GigabitEthernet 0/0']]</code>
+
++device deleted+
+
+#python .\network_sketcher.py delete device 'SW-2' --master "C:\work[MASTER]test.xlsx"<br>
+--- Device deleted --- SW-2
+
+
++AFTER+
+
+#python .\network_sketcher.py show device --master "C:\work[MASTER]test.xlsx"<br>
+<code>['DC1_device_', 'L3SW1', 'L3SW2', 'SW-1', 'SW-3']</code>
+
+
+#python .\network_sketcher.py show l1_link --master "C:\work[MASTER]test.xlsx"<br>
+<code>[['SW-1', 'GigabitEthernet 0/0'], ['SW-3', 'GigabitEthernet 0/1']]</code>
+<br><br>
+
+[Tips]
+
+* All Layer 1 links connected to the deleted device will also be deleted.
+* If it is the last device in an area, it cannot be deleted (use the delete area command).
+* If it is a waypoint (a device in an area ending in _wp_), use the delete waypoint command.
+
 
 
 ## delete l1_link
