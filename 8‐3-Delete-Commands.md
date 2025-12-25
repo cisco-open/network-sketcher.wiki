@@ -120,7 +120,7 @@ ex.<br>
 
 ## delete l1_link
 
-Deletes the Layer 1 physical connection between devices. Only one physical link can be deleted at a time.
+Deletes the Layer 1 physical connection between devices. All associated Layer 2 and Layer 3 configurations on the deleted interface are automatically removed. Only one physical link can be deleted at a time.
 
 ```bash
 python [file path]/network_sketcher.py delete l1_link [from_device] [from_portname] --master [master file path]
@@ -148,8 +148,16 @@ python [file path]/network_sketcher.py delete l1_link [from_device] [from_portna
 <br><br>
 [Tips]
 
-* Specify only the from device and from port name (to device/to port are automatically determined)
-* Since the port name contains spaces, it must be enclosed in single quotes (‘port 0’)
+
+- Cascade deletion: Deleting an L1 link automatically deletes the following: Any other Layer 2 and Layer 3 configurations are also deleted.:
+    - Port-channel membership (if the interface is a member)
+    - L2 segments (VLANs) configured on the interface
+    - Subinterfaces (virtual ports) bound to the interface
+    - IP addresses on subinterfaces
+    - The entire Port-channel and its L3 configuration if all member interfaces are deleted
+- Specify only the from device and from port name (to device/to port are automatically determined)
+- Since the port name contains spaces, it must be enclosed in single quotes ('port 0')
+- Use with caution: This single command can remove extensive Layer 2/Layer 3 configurations
 
 
 
