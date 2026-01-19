@@ -11,9 +11,9 @@
 
 [1-3. Generating a starter set](https://github.com/cisco-open/network-sketcher/wiki/1%E2%80%903.-generating-a-starter-set)
 
-[1-4. Convert data from other systems into master files (Visio, draw.io, NetBox and CML)](https://github.com/cisco-open/network-sketcher/wiki/1%E2%80%904.-Convert-data-from-other-systems-into-master-files-(Visio,-draw.io,-NetBox-and-CML)_en) *Ver. 2.6.0
+[1-4. Convert data from other systems into master files (Visio, draw.io, NetBox and CML)](https://github.com/cisco-open/network-sketcher/wiki/1%E2%80%904.-Convert-data-from-other-systems-into-master-files-(Visio,-draw.io,-NetBox-and-CML)_en)
 
-[1-5. Examples of general-purpose AI (LLM) usage (config creation, config reflection, analysis, etc.)](https://github.com/cisco-open/network-sketcher/wiki/1%E2%80%905.-Examples-of-General%E2%80%90Purpose-AI-(LLM)-usage-(config-creation,-config-reflection,-analysis,-etc.)_en) *Ver. 2.6.1
+[1-5. Examples of general-purpose AI (LLM) usage (config creation, config reflection, analysis, etc.)](https://github.com/cisco-open/network-sketcher/wiki/1%E2%80%905.-Examples-of-General%E2%80%90Purpose-AI-(LLM)-usage-(config-creation,-config-reflection,-analysis,-etc.)_en)
 
 ## 2. Generation
 
@@ -74,13 +74,13 @@
 ## 8. CLI Function
 [8-1. show commands](https://github.com/cisco-open/network-sketcher/wiki/8-1.-show-commands)
 
-[8-2. add commands](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands)
+[8-2. add commands](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands) *Added in Ver 2.6.2
 
 [8-3. delete commands](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%903-Delete-Commands)
 
-[8-4. rename commands](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%904.-Rename-Commands)
+[8-4. rename commands](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%904.-Rename-Commands) *Added in Ver 2.6.2
 
-[8-5. export commands](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%905.-Export-Commands) *Ver. 2.6.1
+[8-5. export commands](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%905.-Export-Commands)
 
 ## 9. Communication Flow Management
 [9-1. Export Flow File](https://github.com/cisco-open/network-sketcher/wiki/9%E2%80%901.Exporting-Flow-files) 
@@ -94,4 +94,4 @@
 [9.5. Export per-device communication flow table](https://github.com/cisco-open/network-sketcher/wiki/9%E2%80%905.export_per_device_flow_table)  
 
 ## Appendix
-[A-1. How to convert PPT diagrams to other formats(Visio, draw.io and Excel)](https://github.com/cisco-open/network-sketcher/wiki/A-1.-How-to-convert-PPT-diagrams-to-other-formats_en) * Ver 2.6.0
+[A-1. How to convert PPT diagrams to other formats(Visio, draw.io and Excel)](https://github.com/cisco-open/network-sketcher/wiki/A-1.-How-to-convert-PPT-diagrams-to-other-formats_en)
