@@ -161,6 +161,47 @@ python [file path]/network_sketcher.py add ip_address [device name] [layer3_port
 ['L3SW2', 'Vlan 100', '', '192.168.100.100/24']<br>
 
 
+## add ip_address_bulk
+This process allows you to create IP addresses for multiple Layer 3 interfaces in bulk. You can add multiple IP addresses to multiple interfaces in a single operation, significantly improving performance compared to individual add ip_address commands. Existing IP addresses on interfaces are preserved, and new addresses are merged and sorted.
+
+ ```bash
+python [file path]/network_sketcher.py add ip_address_bulk "[['device_name1','port_name1',['ip1','ip2']],['device_name2','port_name2',['ip3']]]" --master [master file path]
+ ```
+
+* ex.<br>
+
++BEFORE+ <br>
+#python .\network_sketcher.py show l3_interface --master "C:\work\[MASTER]test.xlsx"<br>
+['L3SW1', 'Vlan 100', '', '']<br>
+['L3SW1', 'Vlan 200', '', '']<br>
+['L3SW2', 'Vlan 100', '', '']<br>
+
+
++ip_address_bulk added+ <br>
+<code>#python .\network_sketcher.py add ip_address_bulk "[['L3SW1','Vlan 100',['192.168.100.1/24']],['L3SW1','Vlan 200',['192.168.200.1/24','192.168.200.2/24']],['L3SW2','Vlan 100',['192.168.100.2/24']]]" --master "C:\work\[MASTER]test.xlsx"</code><br>
+--- Added IP address(es) in bulk ---<br>
+L3SW1(Vlan 100) <- 192.168.100.1/24<br>
+L3SW1(Vlan 200) <- 192.168.200.1/24, 192.168.200.2/24<br>
+L3SW2(Vlan 100) <- 192.168.100.2/24<br>
+<br>
+
++AFTER+ <br>
+#python .\network_sketcher.py show l3_interface --master "C:\work\[MASTER]test.xlsx"<br>
+['L3SW1', 'Vlan 100', '', '192.168.100.1/24']<br>
+['L3SW1', 'Vlan 200', '', '192.168.200.1/24,192.168.200.2/24']<br>
+['L3SW2', 'Vlan 100', '', '192.168.100.2/24']<br>
+
+
+**[Tips]**<br>
+- All elements (device names, port names, IP addresses) must be enclosed in single or double quotes
+- IP addresses must include subnet mask in CIDR notation (e.g., /24)
+- Spaces in IP addresses are automatically removed (e.g., ' 192.168.1.1 / 24 ' becomes '192.168.1.1/24')
+- Duplicate IP addresses on the same interface are automatically skipped
+- IP addresses are automatically sorted numerically on each interface
+- Existing IP addresses are preserved and merged with new addresses
+- Invalid IP address format will generate an error for that entry only
+
+
 ## add l1_link
 
 Creates a Layer 1 physical connection between devices. Only one physical link can be created at a time. Multiple links can be added by repeating the process.
@@ -243,6 +284,50 @@ python [file path]/network_sketcher.py add l2_segment [device name] [layer2_port
 **+AFTER+ <br>**
 #python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['L3SW2', 'GigabitEthernet 0/0', '', 'Vlan100,Vlan200,Vlan300,addvlan999', '']<br>
+
+## add l2_segment_bulk
+This feature allows you to create Layer 2 segments (such as VLANs) on multiple interfaces in bulk. You can add multiple L2 segments to multiple interfaces in a single operation, significantly improving performance compared to individual add l2_segment commands. Existing L2 segments on interfaces are preserved, and new segments are merged and sorted.
+
+ ```bash
+python [file path]/network_sketcher.py add l2_segment_bulk "[['device_name1','port_name1',['vlan1','vlan2']],['device_name2','port_name2',['vlan3']]]" --master [master file path]
+```
+
+* ex.<br>
+
++BEFORE+ <br>
+#python .\network_sketcher.py show l2_interface --master "C:\work\[MASTER]test.xlsx"<br>
+['L3SW1', 'GigabitEthernet 0/0', '', 'Vlan100', '']<br>
+['L3SW1', 'GigabitEthernet 0/1', '', '', '']<br>
+['L3SW2', 'GigabitEthernet 0/0', '', '', '']<br>
+
+
++l2_segment_bulk added+ <br>
+<code>#python .\network_sketcher.py add l2_segment_bulk "[['L3SW1','GigabitEthernet 0/0',['Vlan200','Vlan300']],['L3SW1','GigabitEthernet 0/1',['Vlan100','Vlan200']],['L3SW2','GigabitEthernet 0/0',['Vlan100','Vlan200','Vlan300']]]" --master "C:\work\[MASTER]test.xlsx"</code><br><br>
+--- Added L2 segment(s) in bulk ---<br>
+L3SW1(GigabitEthernet 0/0) <- Vlan200, Vlan300<br>
+Final: Vlan100, Vlan200, Vlan300<br>
+L3SW1(GigabitEthernet 0/1) <- Vlan100, Vlan200<br>
+Final: Vlan100, Vlan200<br>
+L3SW2(GigabitEthernet 0/0) <- Vlan100, Vlan200, Vlan300<br>
+Final: Vlan100, Vlan200, Vlan300<br>
+<br>
+
+
++AFTER+ <br>
+#python .\network_sketcher.py show l2_interface --master "C:\work\[MASTER]test.xlsx"<br>
+['L3SW1', 'GigabitEthernet 0/0', '', 'Vlan100,Vlan200,Vlan300', '']<br>
+['L3SW1', 'GigabitEthernet 0/1', '', 'Vlan100,Vlan200', '']<br>
+['L3SW2', 'GigabitEthernet 0/0', '', 'Vlan100,Vlan200,Vlan300', '']<br>
+
+
+**[Tips]**
+- All elements (device names, port names, segment names) must be enclosed in single or double quotes
+- Spaces in segment names are automatically removed (e.g., ' Vlan 100 ' becomes 'Vlan100')
+- Duplicate segments on the same interface are automatically skipped
+- Segments are automatically sorted (VLAN numbers sorted numerically)
+- Existing L2 segments are preserved and merged with new segments
+- Cannot be used on interfaces with vport_l2_direct_binding configured
+- Physical ports (GigabitEthernet, etc.) and virtual ports (Vlan, Port-channel, etc.) are both supported
 
 ## add portchannel
 Create a port channel (LAG) on the Layer 1 interface.
