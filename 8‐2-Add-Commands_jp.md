@@ -166,7 +166,7 @@ python [file path]/network_sketcher.py add ip_address [device name] [layer3_port
 
 
 ## add ip_address_bulk
-This process allows you to create IP addresses for multiple Layer 3 interfaces in bulk. You can add multiple IP addresses to multiple interfaces in a single operation, significantly improving performance compared to individual add ip_address commands. Existing IP addresses on interfaces are preserved, and new addresses are merged and sorted.
+このプロセスにより、複数のレイヤー3インターフェースのIPアドレスを一括で作成できます。複数のインターフェースに複数のIPアドレスを1回の操作で追加できるため、個別にadd ip_addressコマンドを実行する場合と比較してパフォーマンスが大幅に向上します。インターフェース上の既存のIPアドレスは保持され、新しいアドレスはマージおよびソートされます。
 
  ```bash
 python [file path]/network_sketcher.py add ip_address_bulk "[['device_name1','port_name1',['ip1','ip2']],['device_name2','port_name2',['ip3']]]" --master [master file path]
@@ -197,19 +197,13 @@ L3SW2(Vlan 100) <- 192.168.100.2/24<br>
 
 
 **[Tips]**<br>
-- All elements (device names, port names, IP addresses) must be enclosed in single or double quotes
-- IP addresses must include subnet mask in CIDR notation (e.g., /24)
-- Spaces in IP addresses are automatically removed (e.g., ' 192.168.1.1 / 24 ' becomes '192.168.1.1/24')
-- Duplicate IP addresses on the same interface are automatically skipped
-- IP addresses are automatically sorted numerically on each interface
-- Existing IP addresses are preserved and merged with new addresses
-- Invalid IP address format will generate an error for that entry only
-
-
-
-
-
-
+- すべての要素（デバイス名、ポート名、IPアドレス）は、一重引用符または二重引用符で囲む必要があります。
+- IPアドレスには、CIDR表記のサブネットマスクを含める必要があります（例：/24）。
+- IPアドレス内のスペースは自動的に削除されます（例：'192.168.1.1 / 24' は '192.168.1.1/24' になります）。
+- 同じインターフェース上の重複したIPアドレスは自動的にスキップされます。
+- IPアドレスはインターフェースごとに自動的に数値順にソートされます。
+- 既存のIPアドレスは保持され、新しいアドレスとマージされます。
+- 無​​効なIPアドレス形式は、そのエントリに対してのみエラーを生成します。
 
 
 
@@ -304,7 +298,7 @@ python [file path]/network_sketcher.py add l2_segment [device name] [layer2_port
 
 
 ## add l2_segment_bulk
-This feature allows you to create Layer 2 segments (such as VLANs) on multiple interfaces in bulk. You can add multiple L2 segments to multiple interfaces in a single operation, significantly improving performance compared to individual add l2_segment commands. Existing L2 segments on interfaces are preserved, and new segments are merged and sorted.
+この機能を使用すると、複数のインターフェースにレイヤ2セグメント（VLANなど）を一括で作成できます。複数のL2セグメントを1回の操作で複数のインターフェースに追加できるため、add l2_segmentコマンドを個別に実行する場合と比較してパフォーマンスが大幅に向上します。インターフェース上の既存のL2セグメントは保持され、新しいセグメントはマージおよびソートされます。
 
  ```bash
 python [file path]/network_sketcher.py add l2_segment_bulk "[['device_name1','port_name1',['vlan1','vlan2']],['device_name2','port_name2',['vlan3']]]" --master [master file path]
@@ -339,13 +333,13 @@ Final: Vlan100, Vlan200, Vlan300<br>
 
 
 **[Tips]**
-- All elements (device names, port names, segment names) must be enclosed in single or double quotes
-- Spaces in segment names are automatically removed (e.g., ' Vlan 100 ' becomes 'Vlan100')
-- Duplicate segments on the same interface are automatically skipped
-- Segments are automatically sorted (VLAN numbers sorted numerically)
-- Existing L2 segments are preserved and merged with new segments
-- Cannot be used on interfaces with vport_l2_direct_binding configured
-- Physical ports (GigabitEthernet, etc.) and virtual ports (Vlan, Port-channel, etc.) are both supported
+- すべての要素（デバイス名、ポート名、セグメント名）は、一重引用符または二重引用符で囲む必要があります。
+- セグメント名に含まれるスペースは自動的に削除されます（例：'Vlan 100' は 'Vlan100' になります）。
+- 同じインターフェース上の重複セグメントは自動的にスキップされます。
+- セグメントは自動的にソートされます（VLAN 番号は数値順にソートされます）。
+- 既存の L2 セグメントは保持され、新しいセグメントとマージされます。
+- vport_l2_direct_binding が設定されているインターフェースでは使用できません。
+- 物理ポート（GigabitEthernet など）と仮想ポート（Vlan、Port-channel など）の両方がサポートされています。
 
 
 
@@ -384,7 +378,7 @@ python [file path]/network_sketcher.py add portchannel [device name] [layer1_por
 
 
 ## add portchannel_bulk
-This feature allows you to create port channels (LAGs) on multiple Layer 1 interfaces in bulk. You can assign multiple physical interfaces to port channels across multiple devices in a single operation, significantly improving performance compared to individual add portchannel commands.
+この機能を使用すると、複数のレイヤ1インターフェース上にポートチャネル（LAG）を一括で作成できます。複数の物理インターフェースを複数のデバイスにまたがるポートチャネルに1回の操作で割り当てることができるため、個別のadd portchannelコマンドを実行する場合と比較してパフォーマンスが大幅に向上します。
 
  ```bash
 python [file path]/network_sketcher.py add portchannel_bulk "[['device_name1',['port1','port2'],'portchannel_name1'],['device_name2',['port3','port4'],'portchannel_name2']]" --master [master file path]
@@ -429,12 +423,12 @@ L3SW2: GigabitEthernet 0/0, GigabitEthernet 0/1 -> Port-channel 1<br>
 
 
 **[Tips]**
-- All elements (device names, port names, port-channel names) must be enclosed in single or double quotes
-- Port-channel names must be valid interface names (e.g., 'Port-channel 1', 'PortChannel 1')
-- Multiple physical interfaces can be assigned to the same port-channel in a single entry
-- An error occurs if a physical interface is already assigned to a different port-channel
-- The port-channel interface is automatically created in the L3 interface table
-- Spaces in interface names are normalized (multiple spaces converted to single space)
+- すべての要素（デバイス名、ポート名、ポートチャネル名）は、一重引用符または二重引用符で囲む必要があります。
+- ポートチャネル名は有効なインターフェース名である必要があります（例：'Port-channel 1'、'PortChannel 1'）。
+- 1つのエントリで、複数の物理インターフェースを同じポートチャネルに割り当てることができます。
+- 物理インターフェースがすでに別のポートチャネルに割り当てられている場合は、エラーが発生します。
+- ポートチャネルインターフェースは、L3インターフェーステーブルに自動的に作成されます。
+- インターフェース名に含まれるスペースは正規化されます（複数のスペースは単一のスペースに変換されます）。
 
 
 
@@ -469,7 +463,7 @@ python [file path]/network_sketcher.py add virtual_port [device name] [virtual_p
 
 
 ## add virtual_port_bulk
-This feature allows you to create Layer 3 virtual interfaces (such as VLAN interfaces/SVIs and Loopback interfaces) on multiple devices in bulk. You can add multiple virtual ports to multiple devices in a single operation, significantly improving performance compared to individual add virtual_port commands.
+この機能を使用すると、複数のデバイスにレイヤー3仮想インターフェース（VLANインターフェース/SVI、ループバックインターフェースなど）を一括で作成できます。複数のデバイスに複数の仮想ポートを1回の操作で追加できるため、個別にadd virtual_portコマンドを実行する場合と比較してパフォーマンスが大幅に向上します。
 
  ```bash
 python [file path]/network_sketcher.py add virtual_port_bulk "[['device_name1',['vport1','vport2']],['device_name2',['vport3','vport4']]]" --master [master file path]
@@ -519,16 +513,13 @@ L3SW2 <- Vlan 100, Vlan 200<br>
 
 
 **[Tips]**
-- All elements (device names, virtual port names) must be enclosed in single or double quotes
-- Virtual port names must be valid interface names (e.g., 'Vlan 100', 'Loopback 0', 'Tunnel 1')
-- After creating virtual ports, they are in loopback state; use add l2_segment or add l2_segment_bulk to connect to L2 segments
-- Duplicate virtual port names on the same device are automatically skipped with a warning
-- An error occurs if the virtual port name conflicts with an existing L1 interface name
-- Virtual ports are automatically sorted by interface value (e.g., Vlan 100 before Vlan 200)
-- Spaces in interface names are normalized (multiple spaces converted to single space)
-
-
-
+- すべての要素（デバイス名、仮想ポート名）は、一重引用符または二重引用符で囲む必要があります。
+- 仮想ポート名は有効なインターフェース名である必要があります（例：'Vlan 100'、'Loopback 0'、'Tunnel 1'）。
+- 仮想ポートの作成後、仮想ポートはループバック状態になります。L2セグメントに接続するには、add l2_segment または add l2_segment_bulk を使用します。
+- 同一デバイス上の重複する仮想ポート名は、警告とともに自動的にスキップされます。
+- 仮想ポート名が既存のL1インターフェース名と競合する場合は、エラーが発生します。
+- 仮想ポートはインターフェース値によって自動的にソートされます（例：Vlan 100 は Vlan 200 より前）。
+- インターフェース名内のスペースは正規化されます（複数のスペースは単一のスペースに変換されます）。
 
 
 
