@@ -2,18 +2,22 @@
 
 ## 本手順でできること
 **CLIから以下のaddコマンドを実行できます**
-- [add area_location](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-area_location)  *Added in Ver 2.6.1
-- [add device](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-device)  *Added in Ver 2.6.1
-- [add device_location](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-device_location)  *Added in Ver 2.6.1
+- [add area_location](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-area_location)
+- [add device](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-device)
+- [add device_location](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-device_location)
 - [add ip_address](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-ip_address)
-- [add l1_link](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-l1_link)  *Added in Ver 2.6.1
-- [add l1_link_bulk](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-l1_link_bulk)  *Added in Ver 2.6.1
+- [add ip_address_bulk](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-ip_address_bulk) *Added in Ver 2.6.2
+- [add l1_link](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-l1_link)
+- [add l1_link_bulk](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-l1_link_bulk)
 - [add l2_segment](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-l2_segment)
+- [add l2_segment_bulk](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-l2_segment_bulk) *Added in Ver 2.6.2
 - [add portchannel](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-portchannel)
+- [add portchannel_bulk](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-portchannel_bulk) *Added in Ver 2.6.2
 - [add virtual_port](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-virtual_port)
+- [add virtual_port_bulk](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-virtual_port_bulk) *Added in Ver 2.6.2
 - [add vport_l1if_direct_binding](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-vport_l1if_direct_binding)
 - [add vport_l2_direct_binding](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-vport_l2_direct_binding)
-- [add waypoint](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-waypoint)  *Added in Ver 2.6.1
+- [add waypoint](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands_jp#add-waypoint)
 
 ## 基本構文
  ```bash
@@ -160,6 +164,55 @@ python [file path]/network_sketcher.py add ip_address [device name] [layer3_port
 #python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['L3SW2', 'Vlan 100', '', '192.168.100.100/24']<br>
 
+
+## add ip_address_bulk
+This process allows you to create IP addresses for multiple Layer 3 interfaces in bulk. You can add multiple IP addresses to multiple interfaces in a single operation, significantly improving performance compared to individual add ip_address commands. Existing IP addresses on interfaces are preserved, and new addresses are merged and sorted.
+
+ ```bash
+python [file path]/network_sketcher.py add ip_address_bulk "[['device_name1','port_name1',['ip1','ip2']],['device_name2','port_name2',['ip3']]]" --master [master file path]
+ ```
+
+* ex.<br>
+
++BEFORE+ <br>
+#python .\network_sketcher.py show l3_interface --master "C:\work\[MASTER]test.xlsx"<br>
+['L3SW1', 'Vlan 100', '', '']<br>
+['L3SW1', 'Vlan 200', '', '']<br>
+['L3SW2', 'Vlan 100', '', '']<br>
+
+
++ip_address_bulk added+ <br>
+<code>#python .\network_sketcher.py add ip_address_bulk "[['L3SW1','Vlan 100',['192.168.100.1/24']],['L3SW1','Vlan 200',['192.168.200.1/24','192.168.200.2/24']],['L3SW2','Vlan 100',['192.168.100.2/24']]]" --master "C:\work\[MASTER]test.xlsx"</code><br>
+--- Added IP address(es) in bulk ---<br>
+L3SW1(Vlan 100) <- 192.168.100.1/24<br>
+L3SW1(Vlan 200) <- 192.168.200.1/24, 192.168.200.2/24<br>
+L3SW2(Vlan 100) <- 192.168.100.2/24<br>
+<br>
+
++AFTER+ <br>
+#python .\network_sketcher.py show l3_interface --master "C:\work\[MASTER]test.xlsx"<br>
+['L3SW1', 'Vlan 100', '', '192.168.100.1/24']<br>
+['L3SW1', 'Vlan 200', '', '192.168.200.1/24,192.168.200.2/24']<br>
+['L3SW2', 'Vlan 100', '', '192.168.100.2/24']<br>
+
+
+**[Tips]**<br>
+- All elements (device names, port names, IP addresses) must be enclosed in single or double quotes
+- IP addresses must include subnet mask in CIDR notation (e.g., /24)
+- Spaces in IP addresses are automatically removed (e.g., ' 192.168.1.1 / 24 ' becomes '192.168.1.1/24')
+- Duplicate IP addresses on the same interface are automatically skipped
+- IP addresses are automatically sorted numerically on each interface
+- Existing IP addresses are preserved and merged with new addresses
+- Invalid IP address format will generate an error for that entry only
+
+
+
+
+
+
+
+
+
 ## add l1_link
 
 デバイス間にレイヤ1物理接続を作成します。１回に１つの物理リンクが作成できます。繰り返すことで複数のリンクの追加が可能です。
@@ -248,6 +301,55 @@ python [file path]/network_sketcher.py add l2_segment [device name] [layer2_port
 #python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['L3SW2', 'GigabitEthernet 0/0', '', 'Vlan100,Vlan200,Vlan300,addvlan999', '']<br>
 
+
+
+## add l2_segment_bulk
+This feature allows you to create Layer 2 segments (such as VLANs) on multiple interfaces in bulk. You can add multiple L2 segments to multiple interfaces in a single operation, significantly improving performance compared to individual add l2_segment commands. Existing L2 segments on interfaces are preserved, and new segments are merged and sorted.
+
+ ```bash
+python [file path]/network_sketcher.py add l2_segment_bulk "[['device_name1','port_name1',['vlan1','vlan2']],['device_name2','port_name2',['vlan3']]]" --master [master file path]
+```
+
+* ex.<br>
+
++BEFORE+ <br>
+#python .\network_sketcher.py show l2_interface --master "C:\work\[MASTER]test.xlsx"<br>
+['L3SW1', 'GigabitEthernet 0/0', '', 'Vlan100', '']<br>
+['L3SW1', 'GigabitEthernet 0/1', '', '', '']<br>
+['L3SW2', 'GigabitEthernet 0/0', '', '', '']<br>
+
+
++l2_segment_bulk added+ <br>
+<code>#python .\network_sketcher.py add l2_segment_bulk "[['L3SW1','GigabitEthernet 0/0',['Vlan200','Vlan300']],['L3SW1','GigabitEthernet 0/1',['Vlan100','Vlan200']],['L3SW2','GigabitEthernet 0/0',['Vlan100','Vlan200','Vlan300']]]" --master "C:\work\[MASTER]test.xlsx"</code><br><br>
+--- Added L2 segment(s) in bulk ---<br>
+L3SW1(GigabitEthernet 0/0) <- Vlan200, Vlan300<br>
+Final: Vlan100, Vlan200, Vlan300<br>
+L3SW1(GigabitEthernet 0/1) <- Vlan100, Vlan200<br>
+Final: Vlan100, Vlan200<br>
+L3SW2(GigabitEthernet 0/0) <- Vlan100, Vlan200, Vlan300<br>
+Final: Vlan100, Vlan200, Vlan300<br>
+<br>
+
+
++AFTER+ <br>
+#python .\network_sketcher.py show l2_interface --master "C:\work\[MASTER]test.xlsx"<br>
+['L3SW1', 'GigabitEthernet 0/0', '', 'Vlan100,Vlan200,Vlan300', '']<br>
+['L3SW1', 'GigabitEthernet 0/1', '', 'Vlan100,Vlan200', '']<br>
+['L3SW2', 'GigabitEthernet 0/0', '', 'Vlan100,Vlan200,Vlan300', '']<br>
+
+
+**[Tips]**
+- All elements (device names, port names, segment names) must be enclosed in single or double quotes
+- Spaces in segment names are automatically removed (e.g., ' Vlan 100 ' becomes 'Vlan100')
+- Duplicate segments on the same interface are automatically skipped
+- Segments are automatically sorted (VLAN numbers sorted numerically)
+- Existing L2 segments are preserved and merged with new segments
+- Cannot be used on interfaces with vport_l2_direct_binding configured
+- Physical ports (GigabitEthernet, etc.) and virtual ports (Vlan, Port-channel, etc.) are both supported
+
+
+
+
 ## add portchannel
 レイヤ1インタフェースにポートチャネル(LAG)を作成します。
  ```bash
@@ -279,6 +381,63 @@ python [file path]/network_sketcher.py add portchannel [device name] [layer1_por
 #python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['L3SW1', 'PortChannel 1', '', '']<br>
 
+
+
+## add portchannel_bulk
+This feature allows you to create port channels (LAGs) on multiple Layer 1 interfaces in bulk. You can assign multiple physical interfaces to port channels across multiple devices in a single operation, significantly improving performance compared to individual add portchannel commands.
+
+ ```bash
+python [file path]/network_sketcher.py add portchannel_bulk "[['device_name1',['port1','port2'],'portchannel_name1'],['device_name2',['port3','port4'],'portchannel_name2']]" --master [master file path]
+ ```
+
+* ex.<br>
+
++BEFORE+ <br>
+#python .\network_sketcher.py show l2_interface --master "C:\work\[MASTER]test.xlsx"<br>
+['L3SW1', 'GigabitEthernet 0/0', '', '', '']<br>
+['L3SW1', 'GigabitEthernet 0/1', '', '', '']<br>
+['L3SW2', 'GigabitEthernet 0/0', '', '', '']<br>
+['L3SW2', 'GigabitEthernet 0/1', '', '', '']<br>
+
+
+#python .\network_sketcher.py show l3_interface --master "C:\work\[MASTER]test.xlsx"<br>
+['L3SW1', 'GigabitEthernet 0/0', '', '']<br>
+['L3SW1', 'GigabitEthernet 0/1', '', '']<br>
+['L3SW2', 'GigabitEthernet 0/0', '', '']<br>
+['L3SW2', 'GigabitEthernet 0/1', '', '']<br>
+
+
++portchannel_bulk added+ <br>
+<code>#python .\network_sketcher.py add portchannel_bulk "[['L3SW1',['GigabitEthernet 0/0','GigabitEthernet 0/1'],'Port-channel 1'],['L3SW2',['GigabitEthernet 0/0','GigabitEthernet 0/1'],'Port-channel 1']]" --master "C:\work\[MASTER]test.xlsx"</code><br>
+--- Added port-channel(s) in bulk ---<br>
+L3SW1: GigabitEthernet 0/0, GigabitEthernet 0/1 -> Port-channel 1<br>
+L3SW2: GigabitEthernet 0/0, GigabitEthernet 0/1 -> Port-channel 1<br>
+<br>
+
+
++AFTER+ <br>
+#python .\network_sketcher.py show l2_interface --master "C:\work\[MASTER]test.xlsx"<br>
+['L3SW1', 'GigabitEthernet 0/0', 'Port-channel 1', '', '']<br>
+['L3SW1', 'GigabitEthernet 0/1', 'Port-channel 1', '', '']<br>
+['L3SW2', 'GigabitEthernet 0/0', 'Port-channel 1', '', '']<br>
+['L3SW2', 'GigabitEthernet 0/1', 'Port-channel 1', '', '']<br>
+
+
+#python .\network_sketcher.py show l3_interface --master "C:\work\[MASTER]test.xlsx"<br>
+['L3SW1', 'Port-channel 1', '', '']<br>
+['L3SW2', 'Port-channel 1', '', '']<br>
+
+
+**[Tips]**
+- All elements (device names, port names, port-channel names) must be enclosed in single or double quotes
+- Port-channel names must be valid interface names (e.g., 'Port-channel 1', 'PortChannel 1')
+- Multiple physical interfaces can be assigned to the same port-channel in a single entry
+- An error occurs if a physical interface is already assigned to a different port-channel
+- The port-channel interface is automatically created in the L3 interface table
+- Spaces in interface names are normalized (multiple spaces converted to single space)
+
+
+
 ## add virtual_port
 VLAN インターフェイス (SVI) などのレイヤー 3 インターフェイスを作成します。virtual port作成後は、ループバックアドレスの状態となるため、VLANなどのレイヤ２セグメントと接続する場合は、追加でadd l2_segmentコマンドを実施し、作成したvirtual portとl2_segmentを接続してください。
  ```bash
@@ -306,6 +465,73 @@ python [file path]/network_sketcher.py add virtual_port [device name] [virtual_p
 #python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['L3SW2', 'Vlan 300', '', '']<br>
 ['L3SW2', 'addvlan 999', '', '']<br>
+
+
+
+## add virtual_port_bulk
+This feature allows you to create Layer 3 virtual interfaces (such as VLAN interfaces/SVIs and Loopback interfaces) on multiple devices in bulk. You can add multiple virtual ports to multiple devices in a single operation, significantly improving performance compared to individual add virtual_port commands.
+
+ ```bash
+python [file path]/network_sketcher.py add virtual_port_bulk "[['device_name1',['vport1','vport2']],['device_name2',['vport3','vport4']]]" --master [master file path]
+ ```
+
+* ex.<br>
+
++BEFORE+ <br>
+#python .\network_sketcher.py show l2_interface --master "C:\work\[MASTER]test.xlsx"<br>
+['L3SW1', 'GigabitEthernet 0/0', '', '', '']<br>
+['L3SW2', 'GigabitEthernet 0/0', '', '', '']<br>
+
+
+#python .\network_sketcher.py show l3_interface --master "C:\work\[MASTER]test.xlsx"<br>
+['L3SW1', 'GigabitEthernet 0/0', '', '']<br>
+['L3SW2', 'GigabitEthernet 0/0', '', '']<br>
+
+
++virtual_port_bulk added+ <br>
+<code>#python .\network_sketcher.py add virtual_port_bulk "[['L3SW1',['Vlan 100','Vlan 200','Loopback 0']],['L3SW2',['Vlan 100','Vlan 200']]]" --master "C:\work\[MASTER]test.xlsx"</code><br>
+--- Added virtual port(s) in bulk ---<br>
+L3SW1 <- Vlan 100, Vlan 200, Loopback 0<br>
+L3SW2 <- Vlan 100, Vlan 200<br>
+<br>
+
+
+
++AFTER+ <br>
+#python .\network_sketcher.py show l2_interface --master "C:\work\[MASTER]test.xlsx"<br>
+['L3SW1', 'GigabitEthernet 0/0', '', '', '']<br>
+['L3SW1', '', 'Loopback 0', '', '']<br>
+['L3SW1', '', 'Vlan 100', '', '']<br>
+['L3SW1', '', 'Vlan 200', '', '']<br>
+['L3SW2', 'GigabitEthernet 0/0', '', '', '']<br>
+['L3SW2', '', 'Vlan 100', '', '']<br>
+['L3SW2', '', 'Vlan 200', '', '']<br>
+
+
+#python .\network_sketcher.py show l3_interface --master "C:\work\[MASTER]test.xlsx"<br>
+['L3SW1', 'GigabitEthernet 0/0', '', '']<br>
+['L3SW1', 'Loopback 0', '', '']<br>
+['L3SW1', 'Vlan 100', '', '']<br>
+['L3SW1', 'Vlan 200', '', '']<br>
+['L3SW2', 'GigabitEthernet 0/0', '', '']<br>
+['L3SW2', 'Vlan 100', '', '']<br>
+['L3SW2', 'Vlan 200', '', '']<br>
+
+
+**[Tips]**
+- All elements (device names, virtual port names) must be enclosed in single or double quotes
+- Virtual port names must be valid interface names (e.g., 'Vlan 100', 'Loopback 0', 'Tunnel 1')
+- After creating virtual ports, they are in loopback state; use add l2_segment or add l2_segment_bulk to connect to L2 segments
+- Duplicate virtual port names on the same device are automatically skipped with a warning
+- An error occurs if the virtual port name conflicts with an existing L1 interface name
+- Virtual ports are automatically sorted by interface value (e.g., Vlan 100 before Vlan 200)
+- Spaces in interface names are normalized (multiple spaces converted to single space)
+
+
+
+
+
+
 
 ## add vport_l1if_direct_binding
 レイヤ1インタフェースと直接接続するVirutal portを追加します。例えば、ルータでサブインタフェースを作成し、サブインタフェース毎にdot1qタギングを構成する場合に使用します。１つのレイヤ1インタフェースで複数のVirtual portを接続させる構成も可能です。この設定のみではサブインタフェースを作成した状態であるため、レイヤ２を送受信するには、この設定にadd vport_l2_direct_bindingを追加して作成したVirutal portにVLAN等のレイヤ２要素を追加する必要があります。
