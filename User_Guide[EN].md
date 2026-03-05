@@ -80,7 +80,7 @@
 
 [8-4. rename commands](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%904.-Rename-Commands) *Added in Ver 2.6.2
 
-[8-5. export commands](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%905.-Export-Commands)
+[8-5. export commands](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%905.-Export-Commands) *Added in Ver 2.6.3
 
 ## 9. Communication Flow Management
 [9-1. Export Flow File](https://github.com/cisco-open/network-sketcher/wiki/9%E2%80%901.Exporting-Flow-files) 
