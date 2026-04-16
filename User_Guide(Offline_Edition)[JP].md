@@ -1,4 +1,4 @@
-# ユーザガイド [日本語]
+# ユーザガイド(オフラインエディション) [日本語]
 
 ## 0. コンセプト
 [0. Network Sketcherのコンセプト](https://github.com/cisco-open/network-sketcher/wiki/0-1.concept-of-Network-Sketcher_jp)
