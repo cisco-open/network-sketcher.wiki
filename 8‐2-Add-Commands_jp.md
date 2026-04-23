@@ -1,4 +1,4 @@
-**Masterファイルを直接編集するため、実行前に必ずMasterファイルをバックアップしてください。**
+﻿**Masterファイルを直接編集するため、実行前に必ずMasterファイルをバックアップしてください。**
 
 ## 本手順でできること
 **CLIから以下のaddコマンドを実行できます**
@@ -304,6 +304,19 @@ python [file path]/network_sketcher.py add l2_segment [device name] [layer2_port
 python [file path]/network_sketcher.py add l2_segment_bulk "[['device_name1','port_name1',['vlan1','vlan2']],['device_name2','port_name2',['vlan3']]]" --master [master file path]
 ```
 
+**複数デバイス指定 (Option A):** 先頭要素にデバイス名のリストを指定すると、複数デバイスに同じセグメントを一括適用できます。<br>
+```bash
+[["device_name1","device_name2"],"port_name",["vlan1","vlan2"]]
+```
+**ポート名リスト指定 (Option B):** 第2要素にポート名のリストを指定すると、複数のポートに同じセグメントを一括適用できます。<br>
+```bash
+[["device_name",["port1","port2"],["vlan1","vlan2"]]]
+```
+**組み合わせ (Option A + B):** 両方を組み合わせることができます。<br>
+```bash
+[[["device_name1","device_name2"],["port1","port2"],["vlan1","vlan2"]]]
+```
+
 * ex.<br>
 
 +BEFORE+ <br>
@@ -332,6 +345,17 @@ Final: Vlan100, Vlan200, Vlan300<br>
 ['L3SW2', 'GigabitEthernet 0/0', '', 'Vlan100,Vlan200,Vlan300', '']<br>
 
 
+**追加例 (Ver 3.0.1)**<br>
+
+例 A: 複数デバイス指定 (Option A) - 複数デバイスに同じVLANを適用<br>
+<code>#python .\\network_sketcher.py add l2_segment_bulk "[[['Access-Stack1','Access-Stack2','Access-Stack3'],'Port-channel 1',['Vlan10','Vlan20','Vlan100','Vlan200']]]" --master "C:\\work\\[MASTER]test.xlsx"</code><br><br>
+
+例 B: ポート名リスト (Option B) - 複数ポートに同じVLANを適用<br>
+<code>#python .\\network_sketcher.py add l2_segment_bulk "[['Access-Stack1',['GigabitEthernet 1/0/47','GigabitEthernet 2/0/47'],['Vlan10','Vlan20']]]" --master "C:\\work\\[MASTER]test.xlsx"</code><br><br>
+
+例 C: 組み合わせ (Option A + B)<br>
+<code>#python .\\network_sketcher.py add l2_segment_bulk "[[['Access-Stack1','Access-Stack2'],['GigabitEthernet 1/0/47','GigabitEthernet 2/0/47'],['Vlan10','Vlan20']]]" --master "C:\\work\\[MASTER]test.xlsx"</code><br><br>
+
 **[Tips]**
 - すべての要素（デバイス名、ポート名、セグメント名）は、一重引用符または二重引用符で囲む必要があります。
 - セグメント名に含まれるスペースは自動的に削除されます（例：'Vlan 100' は 'Vlan100' になります）。
@@ -340,6 +364,9 @@ Final: Vlan100, Vlan200, Vlan300<br>
 - 既存の L2 セグメントは保持され、新しいセグメントとマージされます。
 - vport_l2_direct_binding が設定されているインターフェースでは使用できません。
 - 物理ポート（GigabitEthernet など）と仮想ポート（Vlan、Port-channel など）の両方がサポートされています。
+- 先頭要素にデバイス名のリスト(例: ["device1","device2"]) を指定すると (Option A) 複数デバイスに同じセグメントを一括適用できます
+- 第2要素にポート名のリスト(例: ["port1","port2"]) を指定すると (Option B) 複数ポートに同じセグメントを一括適用できます
+- **[重要]** デバイスリストとポートリストを組み合わせる (Option A + B) 場合、すべてのデバイスに指定したポートがすべて存在する必要があります
 
 
 
