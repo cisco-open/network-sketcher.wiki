@@ -1,4 +1,4 @@
-**Since this process will directly edit the master file, please be sure to back up the master file before proceeding.**<br>
+﻿**Since this process will directly edit the master file, please be sure to back up the master file before proceeding.**<br>
 ## What you can do with these steps
 **You can execute the following "add" command from the CLI.**
 - [add area_location](https://github.com/cisco-open/network-sketcher/wiki/8%E2%80%902-Add-Commands#add-area_location)
@@ -292,6 +292,19 @@ This feature allows you to create Layer 2 segments (such as VLANs) on multiple i
 python [file path]/network_sketcher.py add l2_segment_bulk "[['device_name1','port_name1',['vlan1','vlan2']],['device_name2','port_name2',['vlan3']]]" --master [master file path]
 ```
 
+**Multi-device list (Option A):** Specify a list of device names as the first element to apply the same segments to multiple devices at once.<br>
+```bash
+[["device_name1","device_name2"],"port_name",["vlan1","vlan2"]]
+```
+**Port name list (Option B):** Specify a list of port names as the second element to apply the same segments to multiple ports at once.<br>
+```bash
+[["device_name",["port1","port2"],["vlan1","vlan2"]]]
+```
+**Combined (Option A + B):** Both can be combined in a single entry.<br>
+```bash
+[[["device_name1","device_name2"],["port1","port2"],["vlan1","vlan2"]]]
+```
+
 * ex.<br>
 
 +BEFORE+ <br>
@@ -320,6 +333,17 @@ Final: Vlan100, Vlan200, Vlan300<br>
 ['L3SW2', 'GigabitEthernet 0/0', '', 'Vlan100,Vlan200,Vlan300', '']<br>
 
 
+**Additional Examples (Ver 3.0.1)**<br>
+
+Example A: Multi-device list (Option A) - apply same VLANs to multiple devices<br>
+<code>#python .\\network_sketcher.py add l2_segment_bulk "[[['Access-Stack1','Access-Stack2','Access-Stack3'],'Port-channel 1',['Vlan10','Vlan20','Vlan100','Vlan200']]]" --master "C:\\work\\[MASTER]test.xlsx"</code><br><br>
+
+Example B: Port name list (Option B) - apply same VLANs to multiple ports<br>
+<code>#python .\\network_sketcher.py add l2_segment_bulk "[['Access-Stack1',['GigabitEthernet 1/0/47','GigabitEthernet 2/0/47'],['Vlan10','Vlan20']]]" --master "C:\\work\\[MASTER]test.xlsx"</code><br><br>
+
+Example C: Combined (Option A + B) - apply same VLANs to multiple ports on multiple devices<br>
+<code>#python .\\network_sketcher.py add l2_segment_bulk "[[['Access-Stack1','Access-Stack2'],['GigabitEthernet 1/0/47','GigabitEthernet 2/0/47'],['Vlan10','Vlan20']]]" --master "C:\\work\\[MASTER]test.xlsx"</code><br><br>
+
 **[Tips]**
 - All elements (device names, port names, segment names) must be enclosed in single or double quotes
 - Spaces in segment names are automatically removed (e.g., ' Vlan 100 ' becomes 'Vlan100')
@@ -328,6 +352,9 @@ Final: Vlan100, Vlan200, Vlan300<br>
 - Existing L2 segments are preserved and merged with new segments
 - Cannot be used on interfaces with vport_l2_direct_binding configured
 - Physical ports (GigabitEthernet, etc.) and virtual ports (Vlan, Port-channel, etc.) are both supported
+- Specify a list of device names (e.g., ["device1","device2"]) as the first element (Option A) to apply the same segments to multiple devices at once
+- Specify a list of port names (e.g., ["port1","port2"]) as the second element (Option B) to apply the same segments to multiple ports at once
+- **[IMPORTANT]** When combining device list and port list (Option A + B), all listed ports must exist on every listed device
 
 ## add portchannel
 Create a port channel (LAG) on the Layer 1 interface.
