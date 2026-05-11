@@ -3,21 +3,52 @@
 > Network Sketcher Online は、ブラウザ経由で設計エンジンを利用できる版です。
 > 小規模な Python ウェブサービスがエンジンをホストし、複数ユーザがモダンブラウザから編集・エクスポートできます。
 
-詳細な仕様はプロジェクト [README](https://github.com/cisco-open/network-sketcher#network-sketcher-online) に集約されています（README は英語）。本ページは入口ハブとして、各リンクから該当 README セクションへ直接ジャンプできます。
+概要、機能、要件、インストール手順は [README - Network Sketcher Online](https://github.com/cisco-open/network-sketcher#network-sketcher-online) を参照してください（README は英語）。本ページではサーバ起動後に必要なすべての情報を扱います。
 
-## 0. 概要
+## Web UI の使い方
 
-- [What is Network Sketcher Online?](https://github.com/cisco-open/network-sketcher#what-is-network-sketcher-online) (README は英語)
+Web ページ上の <kbd>?</kbd> アイコンをクリックすると、各セクションや機能のコンテキストヘルプを表示できます。
+本 User Guide で取り上げていない機能については、[User Guide (Offline) [JP]](https://github.com/cisco-open/network-sketcher/wiki/User_Guide(Offline_Edition)%5BJP%5D) を参照してください。
 
-## 1. 動作要件と制限事項
 
-- [Requirement (Online)](https://github.com/cisco-open/network-sketcher#requirement-online) (README は英語)
-- [Limitations (Online)](https://github.com/cisco-open/network-sketcher#limitations-online) (README は英語)
 
-## 2. インストール
+https://github.com/user-attachments/assets/d376af22-e100-4647-83aa-e28cd7efefd8
 
-- [Installation (Online)](https://github.com/cisco-open/network-sketcher#installation-online) (README は英語)
 
-## 3. アプリケーションの利用
 
-- [User Guide (Online)](https://github.com/cisco-open/network-sketcher#user-guide-online) (README は英語)
+
+https://github.com/user-attachments/assets/1e506529-1824-43a4-880c-196986d6dae8
+
+
+
+## リファレンス PDF
+
+- [NS_Online_User_Guide_301_en.pdf](https://github.com/user-attachments/files/26778493/NS_Online_User_Guide_301_en.pdf)
+- [NS_Online_User_Guide_301_jp.pdf](https://github.com/user-attachments/files/26567922/NS_Online_User_Guide_301_jp.pdf)
+
+## サーバ管理スクリプト
+
+| Script | Description |
+| --- | --- |
+| `python3 start_ns_online.py` | `ns_web_start.py` をバックグラウンドプロセスとして起動。手動起動を含む既存の実行中インスタンスは事前に停止されます。出力は `logs/server.log` に記録されます。 |
+| `python3 stop_ns_online.py` | このスクリプト外で起動されたものも含め、すべての実行中 `ns_web_start.py` プロセスを停止します。 |
+
+両スクリプトとも Windows / Mac OS / Linux で動作します。
+
+## 外部通信
+
+| Source | Target | Protocol |
+| --- | --- | --- |
+| Client PC | NS Online | HTTPS |
+| Client PC | Configured LLM | HTTPS |
+
+## サードパーティライブラリ (Online)
+
+Network Sketcher Online は、ブラウザ内ファイルプレビューのために以下のサードパーティ JavaScript ライブラリを同梱しています。これらは `network-sketcher_online/static/` にバンドルされており、追加インストールは不要です。
+
+| Library | Version | License | Purpose |
+| --- | --- | --- | --- |
+| [PptxViewJS](https://github.com/gptsci/pptxviewjs) | 1.1.0 | MIT | PowerPoint (.pptx) のブラウザ内プレビュー |
+| [Chart.js](https://www.chartjs.org/) | 4.4.8 | MIT | チャート描画 (PptxViewJS 依存) |
+| [JSZip](https://stuk.github.io/jszip/) | 3.10.1 | MIT or GPLv3 | ZIP / Office ファイル解析 |
+| [SheetJS (xlsx)](https://sheetjs.com/) | 1.15.0 | Apache-2.0 | Excel (.xlsx) のブラウザ内プレビュー |
