@@ -11,19 +11,12 @@ Web ページ上の <kbd>?</kbd> アイコンをクリックすると、各セ�
 本 User Guide で取り上げていない機能については、[User Guide (Offline) [JP]](https://github.com/cisco-open/network-sketcher/wiki/User_Guide(Offline_Edition)%5BJP%5D) を参照してください。
 
 
-
-https://github.com/user-attachments/assets/d376af22-e100-4647-83aa-e28cd7efefd8
-
-
-
-
 https://github.com/user-attachments/assets/1e506529-1824-43a4-880c-196986d6dae8
 
 
 
 ## リファレンス PDF
 
-- [NS_Online_User_Guide_301_en.pdf](https://github.com/user-attachments/files/26778493/NS_Online_User_Guide_301_en.pdf)
 - [NS_Online_User_Guide_301_jp.pdf](https://github.com/user-attachments/files/26567922/NS_Online_User_Guide_301_jp.pdf)
 
 ## サーバ管理スクリプト
