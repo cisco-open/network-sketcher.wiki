@@ -21,10 +21,3 @@ The full reference for this edition lives in the project [README](https://github
 ## 3. Using the Application
 
 - [User Guide (Online)](https://github.com/cisco-open/network-sketcher#user-guide-online)
-
-## See also
-
-- [Demo video](https://github.com/cisco-open/network-sketcher/tree/main#demo)
-- [Release notes](https://github.com/cisco-open/network-sketcher/releases)
-- [Local MCP Edition User Guide](https://github.com/cisco-open/network-sketcher/wiki/User_Guide(Local_MCP_Edition)%5BEN%5D)
-- [Offline Edition User Guide](https://github.com/cisco-open/network-sketcher/wiki/User_Guide(Offline_Edition)%5BEN%5D)

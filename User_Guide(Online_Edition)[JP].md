@@ -21,10 +21,3 @@
 ## 3. アプリケーションの利用
 
 - [User Guide (Online)](https://github.com/cisco-open/network-sketcher#user-guide-online) (README は英語)
-
-## 関連リンク
-
-- [Demo video](https://github.com/cisco-open/network-sketcher/tree/main#demo)
-- [Release notes](https://github.com/cisco-open/network-sketcher/releases)
-- [Local MCP Edition User Guide [JP]](https://github.com/cisco-open/network-sketcher/wiki/User_Guide(Local_MCP_Edition)%5BJP%5D)
-- [Offline Edition User Guide [JP]](https://github.com/cisco-open/network-sketcher/wiki/User_Guide(Offline_Edition)%5BJP%5D)

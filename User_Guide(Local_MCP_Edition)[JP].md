@@ -210,10 +210,3 @@ MCP_TIMEOUT=30000 MAX_MCP_OUTPUT_TOKENS=50000 claude
 ```
 
 これらのチューニングは [Claude Code MCP docs](https://docs.claude.com/en/docs/claude-code/mcp) に記載されています。
-
-## 関連リンク
-
-- [README - Network Sketcher Local MCP](https://github.com/cisco-open/network-sketcher#network-sketcher-local-mcp)
-- [Release notes](https://github.com/cisco-open/network-sketcher/releases)
-- [Online Edition User Guide [JP]](https://github.com/cisco-open/network-sketcher/wiki/User_Guide(Online_Edition)%5BJP%5D)
-- [Offline Edition User Guide [JP]](https://github.com/cisco-open/network-sketcher/wiki/User_Guide(Offline_Edition)%5BJP%5D)
