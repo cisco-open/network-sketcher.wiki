@@ -6,9 +6,14 @@ Welcome to the network-sketcher wiki!
 </p>
 
 # Read me
-* [Read me](https://github.com/cisco-open/network-sketcher/blob/main/README.md)
-* [Demo video](https://github.com/cisco-open/network-sketcher/tree/main#demo)
-* [Installation](https://github.com/cisco-open/network-sketcher#Installation)
+| Edition | Overview | Installation |
+| ------------- | ------------- | ------------- |
+| Local MCP (AI-native) | [Link](https://github.com/cisco-open/network-sketcher#network-sketcher-local-mcp) | [Link](https://github.com/cisco-open/network-sketcher#installation-local-mcp) |
+| Online (browser-based) | [Link](https://github.com/cisco-open/network-sketcher#network-sketcher-online) | [Link](https://github.com/cisco-open/network-sketcher#installation-online) |
+| Offline (desktop client) | [Link](https://github.com/cisco-open/network-sketcher#network-sketcher-offline) | [Link](https://github.com/cisco-open/network-sketcher#installation-offline) |
+
+* [Full README](https://github.com/cisco-open/network-sketcher/blob/main/README.md)
+* [Demo video](https://github.com/cisco-open/network-sketcher#demo-video-of-basic-usage)
 * [Release](https://github.com/cisco-open/network-sketcher/releases)
 
 # User Guide
