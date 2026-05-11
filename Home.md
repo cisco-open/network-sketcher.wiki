@@ -5,7 +5,7 @@ Welcome to the network-sketcher wiki!
   <img src="https://github.com/user-attachments/assets/cc82082d-c4a5-4f13-90f5-adaf162202b2" alt="image" />
 </p>
 
-# Read me
+# Readme
 | Edition | Overview | Installation |
 | ------------- | ------------- | ------------- |
 | Local MCP (AI-native) | [Link](https://github.com/cisco-open/network-sketcher#network-sketcher-local-mcp) | [Link](https://github.com/cisco-open/network-sketcher#installation-local-mcp) |
