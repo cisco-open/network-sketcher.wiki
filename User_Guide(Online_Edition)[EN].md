@@ -22,7 +22,8 @@ https://github.com/user-attachments/assets/d376af22-e100-4647-83aa-e28cd7efefd8
 
 ## Reference PDF
 
-- [NS_Online_User_Guide_301_en.pdf](https://github.com/user-attachments/files/26778493/NS_Online_User_Guide_301_en.pdf)
+[NS_Online_User_Guide_312_en.pptx](https://github.com/user-attachments/files/27753112/NS_Online_User_Guide_312_en.pptx)
+
 
 ## Server Management Scripts
 
