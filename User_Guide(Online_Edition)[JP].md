@@ -17,7 +17,7 @@ https://github.com/user-attachments/assets/1e506529-1824-43a4-880c-196986d6dae8
 
 ## リファレンス PDF
 
-[NS_Online_User_Guide_312_jp.pdf](https://github.com/user-attachments/files/27753143/NS_Online_User_Guide_312_jp.pdf)
+### [NS_Online_User_Guide_312_jp.pdf](https://github.com/user-attachments/files/27753143/NS_Online_User_Guide_312_jp.pdf)
 
 
 ## サーバ管理スクリプト
