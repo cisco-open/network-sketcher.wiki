@@ -58,40 +58,40 @@
 [[5‐3‐1.-Change-of-Physical-Interface-Name|5-3-1. Change of Physical Interface Name]]
 
 ## 6. VPN Diagram Generation/Configuration
-[[6-1.-Generation-of-VPN-Diagram-)|6-1. Generation of VPN Diagram]]
+[[6-1.-Generation-of-VPN-Diagram|6-1. Generation of VPN Diagram]] 
 
-[[6-2.-VPN-setting)|6-2. VPN setting]]
+[[6-2.-VPN-setting|6-2. VPN setting]] 
 
 
 ## 7. Extentions
 
-[[7-2.-Automatic-IP-address-assignment)|7-2. Automatic IP address assignment]]
+[[7-2. Automatic IP address assignment|7-2. Automatic IP address assignment]]  
 
-[[7-3.-Export-IP-address-table)|7-3. Export IP address table]]
+[[7-3. Export IP address table|7-3. Export IP address table]] 
 
 [[7‐4.-Export-AI-Context|7-4. Export AI Context]]
 
 ## 8. CLI Function
 [[8-1.-show-commands|8-1. show commands]]
 
-[[8‐2-Add-Commands) *Added in Ver 2.6.2|8-2. add commands]]
+[[8‐2-Add-Commands|8-2. add commands]] *Added in Ver 2.6.2
 
 [[8‐3-Delete-Commands|8-3. delete commands]]
 
-[[8‐4.-Rename-Commands) *Added in Ver 2.6.2|8-4. rename commands]]
+[[8‐4.-Rename-Commands|8-4. rename commands]] *Added in Ver 2.6.2
 
-[[8‐5.-Export-Commands) *Added in Ver 2.6.3|8-5. export commands]]
+[[8‐5.-Export-Commands|8-5. export commands]] *Added in Ver 2.6.3
 
 ## 9. Communication Flow Management
-[[9‐1.Exporting-Flow-files)|9-1. Export Flow File]]
+[[9‐1.Exporting-Flow-files|9-1. Export Flow File]] 
 
-[[9‐2.Editing-Flow-Files)|9-2. Edit Flow file]]
+[[9‐2.Editing-Flow-Files|9-2. Edit Flow file]] 
 
-[[9‐3.reflect-Flow-file-to-master-file)|9-3. Reflect Flow file to master file]]
+[[9‐3.reflect-Flow-file-to-master-file|9-3. Reflect Flow file to master file]] 
 
 [[9‐4.adding-communication-flows-to-the-diagram-file|9-4. Add communication flows to the configuration file]]
 
-[[9‐5.export_per_device_flow_table)|9.5. Export per-device communication flow table]]
+[[9‐5.export_per_device_flow_table|9.5. Export per-device communication flow table]]  
 
 ## Appendix
 [[A-1.-How-to-convert-PPT-diagrams-to-other-formats_en|A-1. How to convert PPT diagrams to other formats(Visio, draw.io and Excel)]]

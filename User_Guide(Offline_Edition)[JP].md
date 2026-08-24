@@ -67,18 +67,18 @@
 
 [[7-3. Export IP address table_jp|7-3. IPアドレス表のエクスポート]]
 
-[[7‐4.-Export-AI-Context_jp)|7-4. AI Contextのエクスポート]]
+[[7‐4.-Export-AI-Context_jp|7-4. AI Contextのエクスポート]] 
 
 ## 8. CLI機能
 [[8-1.-show-commands_jp|8-1. show コマンド]]
 
-[[8‐2-Add-Commands_jp) *Added in Ver 2.6.2|8-2. add コマンド]]
+[[8‐2-Add-Commands_jp|8-2. add コマンド]] *Added in Ver 2.6.2
 
-[[8‐3-Delete-Commands_jp)|8-3. delete コマンド]]
+[[8‐3-Delete-Commands_jp|8-3. delete コマンド]] 
 
-[[8‐4.-Rename-Commands_jp) *Added in Ver 2.6.2|8-4. rename コマンド]]
+[[8‐4.-Rename-Commands_jp|8-4. rename コマンド]] *Added in Ver 2.6.2
 
-[[8‐5.-Export-Commands_jp) *Added in Ver 2.6.3|8-5. export コマンド]]
+[[8‐5.-Export-Commands_jp|8-5. export コマンド]] *Added in Ver 2.6.3
 
 ## 9. 通信フロー管理
 [[9‐1.Exporting-Flow-files_jp|9-1. Flowファイルのエクスポート]]
