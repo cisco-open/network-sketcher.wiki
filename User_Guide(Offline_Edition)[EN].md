@@ -13,7 +13,7 @@
 
 [1-4. Convert data from other systems into master files (Visio, draw.io, NetBox and CML)](https://github.com/cisco-open/network-sketcher/wiki/1%E2%80%904.-Convert-data-from-other-systems-into-master-files-(Visio,-draw.io,-NetBox-and-CML)_en)
 
-[1-5. Examples of general-purpose AI (LLM) usage (network diagram creation, config reflection, analysis, etc.)](https://github.com/cisco-open/network-sketcher/wiki/1%E2%80%905.-Examples-of-General%E2%80%90Purpose-AI-(LLM)-usage-(config-creation,-config-reflection,-analysis,-etc.)_en)
+[1-5. Examples of general-purpose AI usage (network diagram creation, config reflection, analysis, etc.)](https://github.com/cisco-open/network-sketcher/wiki/1%E2%80%905.-Examples-of-General%E2%80%90Purpose-AI-(LLM)-usage-(config-creation,-config-reflection,-analysis,-etc.)_en)
 
 ## 2. Generation
 

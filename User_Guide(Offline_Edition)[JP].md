@@ -12,7 +12,7 @@
 
 [1-4. 他システムのデータをマスタファイルに変換(Visio, draw.io, NetBox and CML)](https://github.com/cisco-open/network-sketcher/wiki/1%E2%80%904.-Convert-data-from-other-systems-into-master-files-(Visio,-draw.io,-NetBox-and-CML)_jp)
 
-[1-5. 汎用AI(LLM)の活用例(NW構成図作成、Config反映、分析等)](https://github.com/cisco-open/network-sketcher/wiki/1%E2%80%905.-Examples-of-General%E2%80%90Purpose-AI-(LLM)-usage-(config-creation,-config-reflection,-analysis,-etc.)_jp)
+[1-5. 汎用AIの活用例(NW構成図作成、Config反映、分析等)](https://github.com/cisco-open/network-sketcher/wiki/1%E2%80%905.-Examples-of-General%E2%80%90Purpose-AI-(LLM)-usage-(config-creation,-config-reflection,-analysis,-etc.)_jp)
 
 ## 2. 生成
 
