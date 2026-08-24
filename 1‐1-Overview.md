@@ -1,4 +1,4 @@
-https://github.com/user-attachments/assets/02d4ed7d-725b-4323-88f3-127c38b8c1c5
+[Demo video](https://github.com/user-attachments/assets/02d4ed7d-725b-4323-88f3-127c38b8c1c5)
 
 NoLang (no-lang.com)
 Otologic (https://otologic.jp) CC BY 4.0

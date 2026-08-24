@@ -11,7 +11,7 @@ Web ページ上の <kbd>?</kbd> アイコンをクリックすると、各セ�
 本 User Guide で取り上げていない機能については、[User Guide (Offline) [JP]](https://github.com/cisco-open/network-sketcher/wiki/User_Guide(Offline_Edition)%5BJP%5D) を参照してください。
 
 
-https://github.com/user-attachments/assets/1e506529-1824-43a4-880c-196986d6dae8
+[Demo video](https://github.com/user-attachments/assets/1e506529-1824-43a4-880c-196986d6dae8)
 
 
 

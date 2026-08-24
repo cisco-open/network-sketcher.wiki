@@ -14,7 +14,7 @@ For features not covered in this User Guide, please refer to the [User Guide (Of
 
 
 
-https://github.com/user-attachments/assets/d376af22-e100-4647-83aa-e28cd7efefd8
+[Demo video](https://github.com/user-attachments/assets/d376af22-e100-4647-83aa-e28cd7efefd8)
 
 
 
