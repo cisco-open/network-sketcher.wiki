@@ -1,9 +1,7 @@
-<p align="center">
+
 Welcome to the network-sketcher wiki!
-</p>
-<p align="center">
-  ![image](https://github.com/user-attachments/assets/cc82082d-c4a5-4f13-90f5-adaf162202b2)
-</p>
+
+![image](https://github.com/user-attachments/assets/cc82082d-c4a5-4f13-90f5-adaf162202b2)
 
 # Readme
 | Edition | Overview | Installation |
