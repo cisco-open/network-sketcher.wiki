@@ -11,7 +11,7 @@
 
 [[1-3. Generating a starter set|1‐3.-generating-a-starter-set]]
 
-[[1-4. Convert data from other systems into master files (Visio, draw.io, NetBox and CML)|1‐4.-Convert-data-from-other-systems-into-master-files-(Visio,-draw.io,-NetBox-and-CML)_en]]
+[[1-4. Convert data from other systems into master files (Visio, draw.io, NetBox and CML)|1‐4.-Convert-data-from-other-systems-into-master-files-(Visio,-drawio,-NetBox-and-CML)_en]]
 
 [[1-5. Examples of AI usage (network diagram creation, config reflection, analysis, etc.)|1‐5.-Examples-of-General‐Purpose-AI-(LLM)-usage-(config-creation,-config-reflection,-analysis,-etc.)_en]]
 
