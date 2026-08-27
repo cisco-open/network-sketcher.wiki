@@ -10,7 +10,7 @@
 
 [[1-3. スターターセットの生成|1‐3.-generating-a-starter-set_jp]]
 
-[[1-4. 他システムのデータをマスタファイルに変換(Visio, draw.io, NetBox and CML)|1‐4.-Convert-data-from-other-systems-into-master-files-(Visio,-draw.io,-NetBox-and-CML)_jp]]
+[[1-4. 他システムのデータをマスタファイルに変換(Visio, draw.io, NetBox and CML)|1‐4.-Convert-data-from-other-systems-into-master-files-(Visio,-drawio,-NetBox-and-CML)_jp]]
 
 [[1-5. AIの活用例(NW構成図作成、Config反映、分析等)|1‐5.-Examples-of-General‐Purpose-AI-(LLM)-usage-(config-creation,-config-reflection,-analysis,-etc.)_jp]]
 
