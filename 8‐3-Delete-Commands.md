@@ -74,6 +74,8 @@ python [file path]/network_sketcher.py delete ip_address [device name] [layer3_p
 #python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['L3SW2', 'Vlan 100', '', '']<br>
 
+* IPv6 can be deleted in the same way (e.g., '2001:db8:1:100::100/64'). Addresses are compared in compressed form, so '2001:DB8:1:100:0::100/64' also matches.
+
 ## delete device
 
 This command deletes the specified device, along with all Layer 1 links connected to the deleted device.

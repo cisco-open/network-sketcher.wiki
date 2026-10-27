@@ -160,6 +160,14 @@ python [file path]/network_sketcher.py add ip_address [device name] [layer3_port
 #python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['L3SW2', 'Vlan 100', '', '192.168.100.100/24']<br>
 
+**+IPv6 added (dual stack)+ <br>**
+＃python .\network_sketcher.py add ip_address 'L3SW2' 'Vlan 100' '2001:db8:1:100::100/64' --master "C:\work\\[MASTER]test.xlsx"<br>
+--- IP Address added ---  L3SW2,Vlan 100,2001:db8:1:100::100/64<br>
+#python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
+['L3SW2', 'Vlan 100', '', '192.168.100.100/24,2001:db8:1:100::100/64']<br>
+
+* IPv6 is accepted with the same rules as add ip_address_bulk (see its Tips).
+
 
 ## add ip_address_bulk
 This process allows you to create IP addresses for multiple Layer 3 interfaces in bulk. You can add multiple IP addresses to multiple interfaces in a single operation, significantly improving performance compared to individual add ip_address commands. Existing IP addresses on interfaces are preserved, and new addresses are merged and sorted.
@@ -194,12 +202,15 @@ L3SW2(Vlan 100) <- 192.168.100.2/24<br>
 
 **[Tips]**<br>
 - All elements (device names, port names, IP addresses) must be enclosed in single or double quotes
-- IP addresses must include subnet mask in CIDR notation (e.g., /24)
+- IP addresses must include subnet mask in CIDR notation (e.g., /24 for IPv4, /64 for IPv6)
 - Spaces in IP addresses are automatically removed (e.g., ' 192.168.1.1 / 24 ' becomes '192.168.1.1/24')
 - Duplicate IP addresses on the same interface are automatically skipped
-- IP addresses are automatically sorted numerically on each interface
+- IP addresses are automatically sorted numerically on each interface (IPv4 first, then IPv6)
 - Existing IP addresses are preserved and merged with new addresses
 - Invalid IP address format will generate an error for that entry only
+- IPv4 and IPv6 can be set on the same interface (dual stack), e.g. "[['L3SW1','Vlan 100',['192.168.100.1/24','2001:db8:1:100::1/64']]]"
+- IPv6 needs the prefix length (e.g., /64) and is stored in lower-case compressed form ('2001:DB8:0::1/64' becomes '2001:db8::1/64')
+- These IPv6 kinds are not accepted (error for that entry): link-local fe80::/10, multicast ff00::/8, loopback ::1/128, unspecified ::/128, IPv4-mapped ::ffff:0:0/96, site-local fec0::/10, and zone index notation such as 'fe80::1%eth0'
 
 
 ## add l1_link

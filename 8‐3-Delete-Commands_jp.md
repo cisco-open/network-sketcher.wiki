@@ -75,6 +75,8 @@ python [file path]/network_sketcher.py delete ip_address [device name] [layer3_p
 #python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['L3SW2', 'Vlan 100', '', '']<br>
 
+* IPv6 も同じ方法で削除できます（例：'2001:db8:1:100::100/64'）。圧縮表記で照合するため、'2001:DB8:1:100:0::100/64' と書いても一致します。
+
 
 ## delete device
 
