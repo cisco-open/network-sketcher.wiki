@@ -174,6 +174,9 @@ python [file path]/network_sketcher.py delete ip_address [device name] [layer2_p
 #python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['L3SW2', 'GigabitEthernet 0/0', '', 'Vlan100,Vlan200,Vlan300', '']<br>
 
+**[Tips]**
+- VLAN 単位で照合します。`Vlan1` を削除するとポートの `Vlan1_UNTAG_` も消え、`Vlan1_UNTAG_` を指定すると `Vlan1` が消えます
+
 ## delete portchannel
 レイヤ１インタフェースに設定されたポートチャネル(LAG)を削除します。ポートチャネルに設定されているレイヤ２セグメントも一緒に削除されます。
  ```bash
@@ -274,6 +277,9 @@ python [file path]/network_sketcher.py delete vport_l2_direct_binding [device na
 #python .\network_sketcher.py show l2_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['Catalyst 3560', 'GigabitEthernet 0/0', 'GigabitEthernet 0/0.100', '', '']<br>
 
+
+**[Tips]**
+- delete l2_segment と同じく VLAN 単位で照合します（`vlan100` を指定すると `vlan100_UNTAG_` も消えます）
 
 ## delete waypoint
 

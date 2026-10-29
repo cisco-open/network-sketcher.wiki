@@ -183,6 +183,9 @@ python [file path]/network_sketcher.py delete l2_segment [device name] [layer2_p
 #python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['L3SW2', 'GigabitEthernet 0/0', '', 'Vlan100,Vlan200,Vlan300', '']<br>
 
+**[Tips]**
+- Segments are matched by VLAN: deleting `Vlan1` also removes `Vlan1_UNTAG_` from the port, and deleting `Vlan1_UNTAG_` removes `Vlan1`
+
 ## delete portchannel
 The port channel (LAG) configured on the Layer 1 interface will be deleted, along with the Layer 2 segment configured on the port channel.
  ```bash
@@ -286,6 +289,9 @@ python [file path]/network_sketcher.py delete vport_l2_direct_binding [device na
 ['Catalyst 3560', 'GigabitEthernet 0/0', 'GigabitEthernet 0/0.100', '', '']<br>
 
 
+
+**[Tips]**
+- Names are matched by VLAN in the same way as delete l2_segment (`vlan100` also removes `vlan100_UNTAG_`)
 
 ## delete waypoint
 

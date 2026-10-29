@@ -308,6 +308,15 @@ python [file path]/network_sketcher.py add l2_segment [device name] [layer2_port
 
 
 
+**[タグなし（ネイティブ）VLAN: `_UNTAG_`]**
+- L2 セグメント名の末尾に `_UNTAG_`（大文字）を付けると、そのポートのタグなし（ネイティブ）VLAN を表します。例: `Vlan1_UNTAG_`。小文字の `_untag_` は普通の名前として扱います
+- 同じポートでは、`Vlan1` と `Vlan1_UNTAG_` は同じ VLAN で、`_UNTAG_` の表記を優先します。`Vlan1_UNTAG_` を追加すると `Vlan1` が置き換わり、`Vlan1_UNTAG_` があるポートに `Vlan1` を追加しても変わりません
+- 1つのポートに設定できる `_UNTAG_` は1つだけです。2つ目（例: `Vlan2_UNTAG_`）を追加するとエラーになります。`_UNTAG_` だけの名前もエラーになります
+- 同じ装置では、あるポートの `Vlan1_UNTAG_` と別のポートの `Vlan1` は同じ VLAN です。L2 図では `Vlan1_UNTAG_` という1つの箱になります
+- L1 リンクの両端では、`_UNTAG_` 同士は名前が違ってもつながり、タグありは同じ名前同士だけがつながります。`_UNTAG_` とタグありはつながりません。リンクの両端に `_UNTAG_` を付けてください
+- 対向が L3 の物理ポート、または L2 の設定がない L3 仮想ポートのときは、`_UNTAG_` のセグメントだけがつながります
+- 名前は設定したとおりに表示されます
+
 ## add l2_segment_bulk
 この機能を使用すると、複数のインターフェースにレイヤ2セグメント（VLANなど）を一括で作成できます。複数のL2セグメントを1回の操作で複数のインターフェースに追加できるため、add l2_segmentコマンドを個別に実行する場合と比較してパフォーマンスが大幅に向上します。インターフェース上の既存のL2セグメントは保持され、新しいセグメントはマージおよびソートされます。
 
@@ -378,6 +387,7 @@ Final: Vlan100, Vlan200, Vlan300<br>
 - 先頭要素にデバイス名のリスト(例: ["device1","device2"]) を指定すると (Option A) 複数デバイスに同じセグメントを一括適用できます
 - 第2要素にポート名のリスト(例: ["port1","port2"]) を指定すると (Option B) 複数ポートに同じセグメントを一括適用できます
 - **[重要]** デバイスリストとポートリストを組み合わせる (Option A + B) 場合、すべてのデバイスに指定したポートがすべて存在する必要があります
+- `_UNTAG_`（タグなし / ネイティブ VLAN）は add l2_segment と同じ規則で扱います。ポートに2つ目の `_UNTAG_` を追加するエントリはエラーになり、ほかのエントリは反映されます。出力の最後に `Warnings: N entry(ies) with errors` が表示されます
 
 
 
@@ -600,6 +610,9 @@ python [file path]/network_sketcher.py add vport_l2_direct_binding [device name]
 #python .\network_sketcher.py show l2_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['Catalyst 3560', 'GigabitEthernet 0/0', 'GigabitEthernet 0/0.100', '', 'vlan100']<br>
 
+
+**[Tips]**
+- タグなし（ネイティブ）で VLAN を受けるサブインターフェースには `_UNTAG_` を使えます。例: `vlan1_UNTAG_`。同じポートの規則は add l2_segment と同じです
 
 ## add waypoint
 

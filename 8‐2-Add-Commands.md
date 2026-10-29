@@ -296,6 +296,15 @@ python [file path]/network_sketcher.py add l2_segment [device name] [layer2_port
 #python .\network_sketcher.py show l3_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['L3SW2', 'GigabitEthernet 0/0', '', 'Vlan100,Vlan200,Vlan300,addvlan999', '']<br>
 
+**[Untagged (native) VLAN: `_UNTAG_`]**
+- Add the suffix `_UNTAG_` (upper case) to an L2 segment name to mark it as the untagged (native) VLAN of the port, e.g. `Vlan1_UNTAG_`. Lower case `_untag_` is an ordinary name
+- On one port, `Vlan1` and `Vlan1_UNTAG_` are the same VLAN and `_UNTAG_` wins: adding `Vlan1_UNTAG_` replaces `Vlan1`, and adding `Vlan1` to a port that has `Vlan1_UNTAG_` makes no change
+- A port can carry only one `_UNTAG_` segment. Adding a second one (e.g. `Vlan2_UNTAG_`) is an error. A name that is only `_UNTAG_` is also an error
+- On one device, `Vlan1_UNTAG_` on one port and `Vlan1` on another port are the same VLAN. The L2 diagram draws one box named `Vlan1_UNTAG_`
+- Across an L1 link, `_UNTAG_` connects to `_UNTAG_` (even if the names differ), a tagged name connects to the same tagged name, and `_UNTAG_` never connects to a tagged name. Write `_UNTAG_` on both ends of the link
+- When the opposite port is an L3 physical port, or an L3 virtual port without L2 binding, only the `_UNTAG_` segment connects to it
+- Names are displayed as stored
+
 ## add l2_segment_bulk
 This feature allows you to create Layer 2 segments (such as VLANs) on multiple interfaces in bulk. You can add multiple L2 segments to multiple interfaces in a single operation, significantly improving performance compared to individual add l2_segment commands. Existing L2 segments on interfaces are preserved, and new segments are merged and sorted.
 
@@ -366,6 +375,7 @@ Example C: Combined (Option A + B) - apply same VLANs to multiple ports on multi
 - Specify a list of device names (e.g., ["device1","device2"]) as the first element (Option A) to apply the same segments to multiple devices at once
 - Specify a list of port names (e.g., ["port1","port2"]) as the second element (Option B) to apply the same segments to multiple ports at once
 - **[IMPORTANT]** When combining device list and port list (Option A + B), all listed ports must exist on every listed device
+- `_UNTAG_` (untagged / native VLAN) follows the same rules as add l2_segment. An entry that would add a second `_UNTAG_` segment to a port fails, the other entries are still applied, and the output ends with `Warnings: N entry(ies) with errors`
 
 ## add portchannel
 Create a port channel (LAG) on the Layer 1 interface.
@@ -581,6 +591,9 @@ python [file path]/network_sketcher.py add vport_l2_direct_binding [device name]
 #python .\network_sketcher.py show l2_interface --master "C:\work\\[MASTER]test.xlsx"<br>
 ['Catalyst 3560', 'GigabitEthernet 0/0', 'GigabitEthernet 0/0.100', '', 'vlan100']<br>
 
+
+**[Tips]**
+- `_UNTAG_` can be used for a subinterface that receives the VLAN untagged (native), e.g. `vlan1_UNTAG_`. The same per-port rules as add l2_segment apply
 
 ## add waypoint
 
