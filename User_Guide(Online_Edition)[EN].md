@@ -1,7 +1,8 @@
 # User Guide (Online Edition) [English]
 
 > Network Sketcher Online provides browser-based access to the design engine.
-> A small Python web service hosts the engine; multiple users can edit and export from any modern browser.
+> A small Python web service hosts the engine, and you edit and export from any modern browser.
+> The service has no user authentication, so running it on `localhost` (the default) is recommended.
 
 For overview, features, requirements, and installation, see the
 [README - Network Sketcher Online](https://github.com/cisco-open/network-sketcher#network-sketcher-online).
@@ -39,6 +40,10 @@ Both scripts work on Windows, Mac OS, and Linux.
 | --- | --- | --- |
 | Client PC | NS Online | HTTPS |
 | Client PC | Configured LLM | HTTPS |
+
+## Security
+
+Network Sketcher Online has no user authentication or access control. Run it on `localhost` (the default) and use it from the same PC. If you change `host` in `ns_web_config.json` to `0.0.0.0` or a specific IP address, anyone who can reach the server can upload files, run commands, and view or change the master files of active sessions. Do this only on a trusted, isolated network and at your own risk.
 
 ## Third-Party Libraries (Online)
 

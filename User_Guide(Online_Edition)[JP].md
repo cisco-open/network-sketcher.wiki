@@ -1,7 +1,8 @@
 # User Guide (Online Edition) [日本語]
 
 > Network Sketcher Online は、ブラウザ経由で設計エンジンを利用できる版です。
-> 小規模な Python ウェブサービスがエンジンをホストし、複数ユーザがモダンブラウザから編集・エクスポートできます。
+> 小規模な Python ウェブサービスがエンジンをホストし、モダンブラウザから編集・エクスポートできます。
+> 利用者の認証がないため、既定の `localhost` での利用を推奨します。
 
 概要、機能、要件、インストール手順は [README - Network Sketcher Online](https://github.com/cisco-open/network-sketcher#network-sketcher-online) を参照してください（README は英語）。本ページではサーバ起動後に必要なすべての情報を扱います。
 
@@ -35,6 +36,10 @@ Web ページ上の <kbd>?</kbd> アイコンをクリックすると、各セ�
 | --- | --- | --- |
 | Client PC | NS Online | HTTPS |
 | Client PC | Configured LLM | HTTPS |
+
+## セキュリティ
+
+Network Sketcher Online には、利用者の認証やアクセスの制御がありません。既定の `localhost` で起動し、同じ PC から利用してください。`ns_web_config.json` の `host` を `0.0.0.0` や特定の IP アドレスに変えると、サーバに届く人なら誰でも、ファイルのアップロード、コマンドの実行、利用中のマスタファイルの閲覧と変更ができます。変える場合は、信頼できる閉じたネットワークの中だけで、自己責任で行ってください。
 
 ## サードパーティライブラリ (Online)
 
